@@ -102,6 +102,17 @@
 - ****Reese corrected the project deadline:**** the IBM project is due ****5:00pm ET on December 10****, not December 2. The Dec 2 date had come from an older Official Rules version that Muse's records had conservatively targeted.
 - Muse updated the deadline in `project_plan.md`, the goal notes, and memory the same turn, and Reese chose to keep that day's 9:45am block as a relaxed build session.
 
+## 2026-12-04 — Core Engine, Tests & Base Streamlit Prototype (IBM Bob)
+
+- **Prompt 1 — Flagging & Ranking Engine (`engine.py`, `test_engine.py`) (IBM Bob):**
+  - Built `engine.py` following `00_BOB_CONTEXT.md` §2–§4 with zero Streamlit imports and without reading the `archetype` column in flagging logic.
+  - Implemented `evaluate_cohort(df, current_week, extra_reports=None)` covering Weeks 1–4 per-student baselines, cold-start handling, 3 signal channels (Grades, Attendance, Teacher Quick Reports), Absolute Support Floor, Check-In Priority ranking (`High`, `Moderate`, `Soft`), recovery/de-escalation with preserved `flag_history`, and plain-language explanations.
+  - Built `test_engine.py` and verified all checks against `student_data.csv` (`10-week`, `06-week`, `03-week` cold-start behavior, recovery history preservation, and no `"risk"` wording).
+- **Prompt 2 — Base Streamlit Multi-View App (`app.py`) (IBM Bob):**
+  - Built the base `app.py` multi-view prototype (`st.session_state.page` routing) importing `engine.py` and loading `student_data.csv`, implementing all 9 wireframe pages in `01_ux_and_design_guide.md` (`Main`, `Admin Login`, `Teacher Login`, `Admin Home`, `Admin Flags`, `Student Profile`, `Teacher Note Detail`, `Teacher Dashboard`, `Teacher Report Form`).
+  - Implemented the persistent `"Synthetic demo data"` badge, Week Scrubber (`01-week`–`10-week`, defaulting to `10-week`), strict role-scoped navigation with `Log Out / Back to Main`, `Admin Flags` sorting and filtering (`High`/`Moderate`/`Soft`/`Support Floor`, `teacher note`, `resolved`), `Student Profile` baseline chart, history table, teacher note markers, and human-in-the-loop actions (`Checked in`, `Dismiss with note`, `Snooze`, `+ Add Note`), plus `Teacher Report Form` Low (`1 pt`), Mid (`2 pt`), and High (`5 pt`) observable-behavior buttons with live score sum and instant re-ranking.
+  - Rendered secondary wireframe items (`FAQs`, `Resources`, `About`, `Messages`) as lightweight static cards/expanders per `BOB_PROMPTS.md`.
+
 ## 2026-12-04 — Brand Identity & Taglines Locked
 
 - ****16:38 ET — Brand & Taglines synced (Reese + Antigravity):****
