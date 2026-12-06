@@ -76,7 +76,7 @@ These pages are implemented as a **Python + Streamlit** multi-view app (`app.py`
 - **Performance Chart Card:**
   - Dual-axis line chart over **`Week #`** (`01-week`–`10-week`): **`Days Absent`** (left axis) & **`GPA / Grade %`** (right axis), plus student's **own Weeks 1–4 baseline** reference.
   - Right-side toggle checkboxes: `GPA`, `Attendance`, `Teacher notes`.
-  - Numbered circle markers (`①`, `②`) on the graph where teacher notes were submitted; hovering previews `"Teacher: Name note preview"`, clicking opens the **Full View of Teacher Note** page.
+  - Numbered/exclamation circle markers (`!`) on the combined timeline/graph where teacher notes were submitted; hovering displays a rounded speech-bubble preview above the `!` button (`teacher-notes-on-timeline-ux.mov`), and clicking opens the **Full View of Teacher Note** page.
 - **History Table:**
   - Columns: **`Flag type`**, **`Date`** (Week), **`resolved?`** (`Y` / `N`) — preserves past flag history even after recovery.
 - **Notes / Actions Card:**
@@ -114,7 +114,15 @@ These pages are implemented as a **Python + Streamlit** multi-view app (`app.py`
 **Platform Name:** EduBaseline
 **Main Logo:** [[ EduBaselineLogoArtboard 1.svg]]
 **Logo Mark:** [[ EduBaselineLogoArtboard 2.svg]]
-**Brand Colors:** #4E5166 #ED6A5A #FFE5D4 #87BBA2 #F4B860
-![[Screenshot 2026-12-04 at 4.31.08 PM.png]]
+**Video References:** `video-references/site-main-page.mov`, `video-references/site-main-page-menu.mov`, `video-references/teacher-notes-on-timeline-ux.mov`
+**Brand Colors (from video reference):**
+- **Deep Navy:** `#0E234E` (dark sections, primary headings/ink, dark nav cards)
+- **Sky Blue:** `#78B9F7` (gradient top, "by the numbers" background)
+- **Soft Peach / Powder Petal:** `#FBE4D2` / `#FFE5D4` (gradient bottom, pill nav track, semi-circle arch, soft accents)
+- **Crisp White:** `#FFFFFF` (active pill tabs, login/data cards, CTA buttons)
+- **Functional Tier Accents:** Vibrant Coral `#ED6A5A` (High), Honey Bronze `#F4B860` (Moderate), Muted Teal `#87BBA2` (Normal / Recovered)
+- **Gradients:** Sky-to-Peach `linear-gradient(180deg, #7AB8F5 0%, #C6DDF2 55%, #FBE4D2 100%)` and Peach-to-Sky `linear-gradient(180deg, #FBE4D2 0%, #C6DDF2 55%, #7AB8F5 100%)`
+**Typography:** Monospace (`Space Mono`) for editorial headings, prompts, and `>` bullet points; bold sans (`DM Sans`) for emphasis; serif display (`Playfair Display`) for "by the numbers" stats.
+**Animations & Motion:** CSS `@keyframes` fade-in-up on sections, staggered reveal for `>` bullet lines, gentle floating bounce on the hero `↓` button, sliding/elevated white pill tab indicator across `About` / `FAQs` / `Demo` in the peach nav track (`site-main-page-menu.mov`), and soft elevation/pill transitions on hover.
 **4 Brand Defining Words:** Preventive, Connection, Personalized, Care
 **Brand taglines:** "Data that starts a conversation" "built to measure students against themselves, not the crowd"

@@ -101,7 +101,7 @@ Build a multi-view **Python + Streamlit** app (`st.session_state.page` routing) 
 1. **Persistent Demo Controls & Branding (top/sidebar):**
    - **Brand:** `EduBaseline` — Taglines: *"Data that starts a conversation"* / *"Built to measure students against themselves, not the crowd"*.
    - **Logo:** `LOGO_SVGs/ EduBaselineLogoArtboard 1.svg` (main logo) and `LOGO_SVGs/ EduBaselineLogoArtboard 2.svg` (mark).
-   - **Palette:** Charcoal `#4E5166`, Vibrant Coral `#ED6A5A` (High), Powder Petal `#FFE5D4` (soft bg), Muted Teal `#87BBA2` (Normal/Recovered), Honey Bronze `#F4B860` (Moderate).
+   - **Palette & Motion (matching `video-references/site-main-page.mov`):** Deep Navy `#0E234E`, Sky Blue `#78B9F7`, Soft Peach `#FBE4D2`, Crisp White `#FFFFFF`; sky-to-peach gradients, monospace (`Space Mono`) + bold sans (`DM Sans`) typography, floating pill nav bar, peach semi-circle stat arch, and CSS fade-in/stagger/hover animations. Functional tier pills: Coral `#ED6A5A` (High), Honey `#F4B860` (Moderate), Soft Peach `#FBE4D2` (Soft), Teal `#87BBA2` (Normal / Recovered).
    - Prominent **`Synthetic demo data`** badge/banner on every view.
    - **Week Scrubber (`01-week` .. `10-week`)** defaulting to `10-week` so the demo can step through cold start, early attendance shifts, sudden drops, and recovery.
    - **Strict Role-Scoped Navigation (`st.session_state.role`):**

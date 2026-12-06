@@ -119,3 +119,10 @@
   - Applied Fix #5 in `BOB_PROMPTS.md`: render `FAQs`, `Resources`, `About`, and `Messages` as lightweight static cards/expanders.
 - **17:15 ET — Report persistence rule updated (Reese + Antigravity):**
   - Updated `engine.py` (`_active_report_value`) and `00_BOB_CONTEXT.md` so teacher reports from weeks `<= w` stay active until resolved.
+- **19:19 ET — Visual design updated to match `video-references/site-main-page.mov` (Reese + Antigravity):**
+  - Inspected `video-references/site-main-page.mov` and updated `01_ux_and_design_guide.md`, `00_BOB_CONTEXT.md`, and `app.py` with the Deep Navy (`#0E234E`), Sky Blue (`#78B9F7`), Soft Peach (`#FBE4D2`) gradient system, floating pill nav bar, `Space Mono` typography, peach semi-circle stat arch, and CSS animations.
+- **19:25 ET — Interactive pill nav animation synced with `video-references/site-main-page-menu.mov` (Reese + Antigravity):**
+  - Updated `01_ux_and_design_guide.md` and `app.py` so the `About · FAQs · Demo` white pill indicator smoothly transitions across tabs on hover/focus (`#top-hook`, `#faqs-section`, `#welcome-section`).
+- **20:08 ET — Combined Student Profile graph + `!` timeline hover notes (`teacher-notes-on-timeline-ux.mov`) (Reese + Antigravity):**
+  - Combined Grade % (right axis), Days Absent (left axis), own Weeks 1–4 baselines, and `!` teacher-note markers into a single dual-axis `vega_lite_chart` with right-side series toggles.
+  - Added the circular `!` timeline markers with the rounded speech-bubble hover preview matching `teacher-notes-on-timeline-ux.mov` and click-to-open `teacher_note_detail`.
