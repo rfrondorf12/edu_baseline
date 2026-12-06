@@ -126,3 +126,37 @@
 - **20:08 ET — Combined Student Profile graph + `!` timeline hover notes (`teacher-notes-on-timeline-ux.mov`) (Reese + Antigravity):**
   - Combined Grade % (right axis), Days Absent (left axis), own Weeks 1–4 baselines, and `!` teacher-note markers into a single dual-axis `vega_lite_chart` with right-side series toggles.
   - Added the circular `!` timeline markers with the rounded speech-bubble hover preview matching `teacher-notes-on-timeline-ux.mov` and click-to-open `teacher_note_detail`.
+- **22:03 ET — Main-page `Log in →` button UX (`log-in-button-ux.mov`) (Reese + Antigravity):**
+  - Updated the main-page `Log in →` button in `app.py` to use a `C_PEACH` (`#FBE4D2`) left circle that expands into a full pill on hover with `C_NAVY` (`#0E234E`) text and a frosted backdrop.
+
+## 2026-12-05 — FAQ Page, Main Page Cleanup & Search Bar UX
+
+- **16:33 ET — Main page footer cleanup (Reese + Antigravity):**
+  - Removed the bottom `footer_login` button and `render_footer` navy strip on `page_main`, changing `.stApp:has(#top-hook)` background to `C_SKY` (`#78B9F7`) to blend with the closing gradient.
+- **16:41–17:07 ET — Dedicated FAQ page + Works Cited (Reese + Antigravity):**
+  - Added `page_faqs()` in `app.py` with dropdown answers pulled from `project_plan.md` and `00_BOB_CONTEXT.md` (how the system works, student data protection plan, what makes EduBaseline unique, school responsibilities, Support Floor, synthetic demo data) and added `"7. Sources and references"` from `felicity_agent/works_cited/cited_12-05-26.md`.
+  - Wired all FAQ entry points (`top_bar` nav, closing scene menu, main-page expander, admin drawer, Admin Home, Teacher Dashboard) to `page_faqs`, and set the FAQ banner heading to `C_NAVY`.
+  - Fixed `.edu-nav-track` `FAQs` hover/pill UI by removing the overlaid button and routing via `<a href="?page=faqs" target="_self">` + `st.query_params`.
+- **17:22 ET — Search bar UX (`search-bar-ux.mov`) (Reese + Antigravity):**
+  - Scoped `#search-bar-marker` CSS to all `top_bar` search inputs so clicking anywhere inside the search box focuses `<input>`, with pill-to-rectangle focus morph and animated blue bottom underline.
+
+## 2026-12-06 — Menu Morph, Teacher Form Inputs & GitHub Push
+
+- **00:19 ET — Animated menu toggle (`menu-ui-click-functions.mov`) (Reese + Antigravity):**
+  - Replaced the text `"☰ Menu"` / `"× Close Menu"` button in `top_bar` with `.edu-menu-toggle`, morphing three `C_NAVY` bars into `×` on click.
+- **00:27–00:37 ET — Teacher Report Form student inputs (`input-text-boxes-ux.mov`) (Reese + Antigravity):**
+  - Styled the student name `st.selectbox` and `Student #:` `st.text_input` with underline focus bars, set `index=None` with type-ahead filtering and navy blue typed text (`C_NAVY`), and synced `st.session_state["autofill_stu_id"]` so `Student #:` autofills on selection.
+- **00:49–00:56 ET — Clean typography across all pages (Reese + Antigravity):**
+  - Removed all Markdown inline-code backticks across `app.py` (FAQ dropdowns and timeline note caption) so no green/black code highlights render.
+- **00:58–01:14 ET — GitHub push (Reese + Antigravity):**
+  - Added `demo_recordings/` to `.gitignore` (files exceeded GitHub's 100 MB limit) and pushed `IBMbuild` (`7d8e0d9`) to `https://github.com/rfrondorf12/edu_baseline.git`.
+
+## 2026-12-06 — Main Page & Role Menu UI Follow-up
+
+- **01:15 ET — Main-page slide and navigation refinements (Reese + Codex):**
+  - Kept the desktop page transitions and slide content aligned with the supplied site-main-page reference; refined the Welcome slide layout, color, and spacing, plus the baseline-number slides’ readability and demo disclaimer.
+  - Centered the top navigation while preserving its size and layout.
+- **01:15 ET — Admin/teacher menu drawer and toggle UX (Reese + Codex):**
+  - Refined the role-aware drawer as a floating overlay with expandable page links, including About, FAQs, and the story placeholder. Removed the redundant menu box and kept the full circular toggle as the click target.
+  - Matched the toggle’s three navy strokes to the reference’s hamburger-to-X open/close motion, and replaced conflicting menu-header styling so drawer section headers stay white with navy text and the title retains its brand gradient across pages.
+  - Kept these changes scoped to interface styling; dataset and data-processing behavior were not changed.
