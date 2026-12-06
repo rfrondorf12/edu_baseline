@@ -67,17 +67,11 @@
     - Chronic-absence escalation: attendance dropping to/past `10%` absence (`<= 90%` attendance) always moves the case to `Moderate` or `High`.
     - Updated `project_plan.md`.
 
-## 2026-12-02 — Dataset Generator Rewrite (IBM Bob)
+## 2026-12-02 — Dataset Generator Rewrite, Spec Lock & Bob Context Kit
 
 - ****~01:12 ET —**** **`**generate_dataset.py**`** ****rewritten from scratch (IBM Bob):****
 - - Rewrote script to match current `dataset-gen-guide.md` exactly: absence groups dealt by 4-week block totals (half-block for weeks 9–10), `attendance_first_drop` shift week fixed to `04-week`, stable students allowed in any absence group, no universal grade penalty tied to `days_absent`.
     - Added all 10 validation checks with pass/fail output; iterated parameters until all 10 passed.
-- ****~13:25 ET —**** **`**report_buttons**`** ****and**** **`**report_value**`** ****added (IBM Bob):****
-- - Added `report_buttons` (semicolon-separated observable labels from BOB_CONTEXT.md §4) and `report_value` (integer point sum; Low=1, Mid=2, High=5) to all `teacher_report == 1` rows.
-    - Isolated button RNG to seed 100 so it does not disturb grade/absence sequences; all 10 validation checks continue to pass.
-
-## 2026-12-02 — Final Spec Lock & Bob Context Kit (Antigravity)
-
 - ****08:22 ET — Step 4b & Step 5 locked (Reese's decisions):****
 - - Quick-report buttons & point values finalized:
     - - Low (`1 pt`): `Quiet / less class participation`, `Missing or late assignments`, `Distracted / off-task`
@@ -96,24 +90,16 @@
 - ****08:53 ET — All 9 UX wireframes & Streamlit multi-view routing synced (Antigravity):****
 - - Read the 5 remaining wireframe screenshots in `/Users/reesefrondorf/Applied AI/AI 101/` (`Admin Flags`, `Student Profile`, `Teacher Note Detail`, `Teacher Dashboard`, `Teacher Report Form`) and filled out all component specs in `01_ux_and_design_guide.md`.
     - Updated `01_ux_and_design_guide.md`, `00_BOB_CONTEXT.md`, and `BOB_PROMPTS.md` to implement all 9 wireframe views in ****Python + Streamlit**** (`st.session_state.page` routing).
+- ****~13:25 ET —**** **`**report_buttons**`** ****and**** **`**report_value**`** ****added (IBM Bob):****
+- - Added `report_buttons` (semicolon-separated observable labels from BOB_CONTEXT.md §4) and `report_value` (integer point sum; Low=1, Mid=2, High=5) to all `teacher_report == 1` rows.
+    - Isolated button RNG to seed 100 so it does not disturb grade/absence sequences; all 10 validation checks continue to pass.
 
 ## 2026-12-02 — Deadline Correction (Reese redirected)
 
 - ****Reese corrected the project deadline:**** the IBM project is due ****5:00pm ET on December 10****, not December 2. The Dec 2 date had come from an older Official Rules version that Muse's records had conservatively targeted.
 - Muse updated the deadline in `project_plan.md`, the goal notes, and memory the same turn, and Reese chose to keep that day's 9:45am block as a relaxed build session.
 
-## 2026-12-04 — Core Engine, Tests & Base Streamlit Prototype (IBM Bob)
-
-- **Prompt 1 — Flagging & Ranking Engine (`engine.py`, `test_engine.py`) (IBM Bob):**
-  - Built `engine.py` following `00_BOB_CONTEXT.md` §2–§4 with zero Streamlit imports and without reading the `archetype` column in flagging logic.
-  - Implemented `evaluate_cohort(df, current_week, extra_reports=None)` covering Weeks 1–4 per-student baselines, cold-start handling, 3 signal channels (Grades, Attendance, Teacher Quick Reports), Absolute Support Floor, Check-In Priority ranking (`High`, `Moderate`, `Soft`), recovery/de-escalation with preserved `flag_history`, and plain-language explanations.
-  - Built `test_engine.py` and verified all checks against `student_data.csv` (`10-week`, `06-week`, `03-week` cold-start behavior, recovery history preservation, and no `"risk"` wording).
-- **Prompt 2 — Base Streamlit Multi-View App (`app.py`) (IBM Bob):**
-  - Built the base `app.py` multi-view prototype (`st.session_state.page` routing) importing `engine.py` and loading `student_data.csv`, implementing all 9 wireframe pages in `01_ux_and_design_guide.md` (`Main`, `Admin Login`, `Teacher Login`, `Admin Home`, `Admin Flags`, `Student Profile`, `Teacher Note Detail`, `Teacher Dashboard`, `Teacher Report Form`).
-  - Implemented the persistent `"Synthetic demo data"` badge, Week Scrubber (`01-week`–`10-week`, defaulting to `10-week`), strict role-scoped navigation with `Log Out / Back to Main`, `Admin Flags` sorting and filtering (`High`/`Moderate`/`Soft`/`Support Floor`, `teacher note`, `resolved`), `Student Profile` baseline chart, history table, teacher note markers, and human-in-the-loop actions (`Checked in`, `Dismiss with note`, `Snooze`, `+ Add Note`), plus `Teacher Report Form` Low (`1 pt`), Mid (`2 pt`), and High (`5 pt`) observable-behavior buttons with live score sum and instant re-ranking.
-  - Rendered secondary wireframe items (`FAQs`, `Resources`, `About`, `Messages`) as lightweight static cards/expanders per `BOB_PROMPTS.md`.
-
-## 2026-12-04 — Brand Identity & Taglines Locked
+## 2026-12-04 — Brand Identity, Core IBM Bob Build & Visual Refinement
 
 - ****16:38 ET — Brand & Taglines synced (Reese + Antigravity):****
 - - Platform Name: ****EduBaseline****
@@ -128,6 +114,9 @@
 - **17:01 ET — Audit & token-saver fix applied (Reese + Antigravity):**
   - Audited `00_BOB_CONTEXT.md`, `01_ux_and_design_guide.md`, `BOB_PROMPTS.md`, and `student_data.csv` (flagged 4 logic/data edge cases + 1 token-saver guardrail).
   - Applied Fix #5 in `BOB_PROMPTS.md`: render `FAQs`, `Resources`, `About`, and `Messages` as lightweight static cards/expanders.
+- **~17:05–17:15 ET — Core Engine, Tests & Base Streamlit Prototype (`engine.py`, `test_engine.py`, `app.py`) (IBM Bob):**
+  - **Prompt 1 (`engine.py`, `test_engine.py`):** Built `engine.py` following `00_BOB_CONTEXT.md` §2–§4 with zero Streamlit imports and without reading `archetype` in flagging logic; implemented `evaluate_cohort(df, current_week, extra_reports=None)` (Weeks 1–4 baselines, cold start, 3 signal channels, Absolute Support Floor, Check-In Priority ranking, recovery with preserved `flag_history`, and plain-language explanations); built `test_engine.py` and verified all checks against `student_data.csv` (`10-week`, `06-week`, `03-week`, recovery history, and no `"risk"` wording).
+  - **Prompt 2 (Base `app.py`):** Built the base multi-view Python + Streamlit prototype (`st.session_state.page` routing) importing `engine.py` and loading `student_data.csv`, implementing all 9 wireframe pages (`Main`, `Admin Login`, `Teacher Login`, `Admin Home`, `Admin Flags`, `Student Profile`, `Teacher Note Detail`, `Teacher Dashboard`, `Teacher Report Form`), the persistent `"Synthetic demo data"` badge, Week Scrubber (`01-week`–`10-week`, default `10-week`), strict role-scoped navigation with `Log Out / Back to Main`, `Admin Flags` sorting/filtering, `Student Profile` baseline chart, history table, teacher note markers, and human-in-the-loop actions (`Checked in`, `Dismiss with note`, `Snooze`, `+ Add Note`), plus `Teacher Report Form` Low (`1 pt`), Mid (`2 pt`), and High (`5 pt`) buttons with live score sum and instant re-ranking, and lightweight static cards/expanders for secondary items.
 - **17:15 ET — Report persistence rule updated (Reese + Antigravity):**
   - Updated `engine.py` (`_active_report_value`) and `00_BOB_CONTEXT.md` so teacher reports from weeks `<= w` stay active until resolved.
 - **19:19 ET — Visual design updated to match `video-references/site-main-page.mov` (Reese + Antigravity):**
