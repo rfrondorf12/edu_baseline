@@ -1092,7 +1092,7 @@ st.markdown(f"""
     .stApp:has(#top-hook) .scene-story .story-copy {{ min-width: 0 !important; }}
     .stApp:has(#top-hook) .scene-story .story-copy > div:first-child {{ font-size: clamp(2rem, 3.5vw, 4rem) !important; margin-bottom: .7rem !important; }}
     .stApp:has(#top-hook) .scene-story .story-copy > div:nth-child(2) {{ font-size: clamp(1rem, 1.35vw, 1.5rem) !important; line-height: 1.45 !important; max-width: 42vw !important; }}
-    .stApp:has(#top-hook) .scene-story .story-portrait {{ width: min(22vw, 340px); flex: 0 0 auto; }}
+    .stApp:has(#top-hook) .scene-story .story-portrait {{ width: min(22vw, 340px); aspect-ratio: 4 / 5; height: auto; object-fit: cover; object-position: 50% 18%; border-radius: 18px; flex: 0 0 auto; }}
   }}
   .stApp:has(#top-hook) .landing-marker {{ position: absolute; left: 0; width: 1px; height: 1px; scroll-margin-top: 0; }}
   .stApp:has(#top-hook) #top-hook {{ top: 0; }}
@@ -1107,7 +1107,7 @@ st.markdown(f"""
   }}
 
   @media (max-width: 780px) {{
-    .block-container {{ max-width: 100%; padding: .75rem .8rem 2rem; box-sizing: border-box; }}
+    .block-container {{ max-width: 100%; padding: 3rem .8rem 2rem; box-sizing: border-box; }}
     h1 {{ font-size: clamp(1.75rem, 7vw, 2.4rem); }}
     h2 {{ font-size: clamp(1.45rem, 6vw, 2rem); }}
     h3 {{ font-size: clamp(1.2rem, 5vw, 1.55rem); }}
@@ -1121,8 +1121,54 @@ st.markdown(f"""
     .edu-stat-ring {{ width: 68px; height: 68px; font-size: 1.35rem; border-width: 4px; }}
     .edu-footer {{ align-items: flex-start; flex-direction: column; gap: .5rem; }}
     .edu-table-hdr {{ font-size: .68rem; overflow-wrap: anywhere; }}
-    .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.edu-table-hdr) {{ display: none !important; }}
-    .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.tier-pill) {{
+    .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(> [data-testid="column"]:nth-child(2)):not(:has(> [data-testid="column"]:nth-child(3))):has([data-testid="stSlider"]) {{
+      display: flex !important;
+      flex-direction: column !important;
+      gap: .2rem !important;
+    }}
+    .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(> [data-testid="column"]:nth-child(2)):not(:has(> [data-testid="column"]:nth-child(3))):has([data-testid="stSlider"]) > [data-testid="column"] {{
+      width: 100% !important;
+      min-width: 0 !important;
+      flex: 0 0 auto !important;
+    }}
+    .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(> [data-testid="column"]:nth-child(2)):not(:has(> [data-testid="column"]:nth-child(3))):has([data-testid="stSlider"]) > [data-testid="column"]:first-child [data-testid="stMarkdownContainer"] > div {{
+      padding-top: 0 !important;
+      font-size: 1rem !important;
+    }}
+    .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(> [data-testid="column"]:nth-child(2)):not(:has(> [data-testid="column"]:nth-child(3))):has([data-testid="stSlider"]) [data-testid="stSlider"] {{ width: 100%; }}
+    .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(> [data-testid="column"]:nth-child(2)):not(:has(> [data-testid="column"]:nth-child(3))):has(.edu-table-hdr) {{
+      display: flex !important;
+      flex-direction: column !important;
+      gap: .75rem !important;
+    }}
+    .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(> [data-testid="column"]:nth-child(2)):not(:has(> [data-testid="column"]:nth-child(3))):has(.edu-table-hdr) > [data-testid="column"] {{
+      width: 100% !important;
+      min-width: 0 !important;
+      flex: 0 0 auto !important;
+    }}
+    .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.st-key-toggle_menu_btn) {{
+      display: grid !important;
+      grid-template-columns: minmax(0, 1fr) 48px !important;
+      grid-template-areas: "brand menu" "nav nav" "badge badge" !important;
+      align-items: center !important;
+      gap: .5rem !important;
+    }}
+    .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.st-key-toggle_menu_btn) > [data-testid="column"] {{
+      width: auto !important;
+      min-width: 0 !important;
+      flex: initial !important;
+    }}
+    .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.st-key-toggle_menu_btn) > [data-testid="column"]:nth-child(1) {{ grid-area: brand; }}
+    .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.st-key-toggle_menu_btn) > [data-testid="column"]:nth-child(2) {{ grid-area: nav; }}
+    .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.st-key-toggle_menu_btn) > [data-testid="column"]:nth-child(3) {{ grid-area: badge; }}
+    .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.st-key-toggle_menu_btn) > [data-testid="column"]:nth-child(4) {{ grid-area: menu; }}
+    .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.st-key-toggle_menu_btn) .edu-nav-pill-logo img {{ max-width: 190px !important; max-height: 42px; }}
+    .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.st-key-toggle_menu_btn) .edu-nav-track {{ width: 100%; flex-wrap: wrap; justify-content: center; gap: .2rem; }}
+    .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.st-key-toggle_menu_btn) .edu-nav-item,
+    .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.st-key-toggle_menu_btn) .edu-nav-active {{ min-height: 44px; display: flex; align-items: center; justify-content: center; padding: .45rem .7rem; }}
+    .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.st-key-toggle_menu_btn) [data-testid="column"]:nth-child(3) {{ text-align: center; }}
+    .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(> [data-testid="column"]:nth-child(4)):has(.edu-table-hdr) {{ display: none !important; }}
+    .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(> [data-testid="column"]:nth-child(4)):has(.tier-pill) {{
       display: grid !important;
       grid-template-columns: minmax(0, 1fr) auto !important;
       grid-template-areas: "student action" "reason reason" "note note" !important;
@@ -1134,7 +1180,7 @@ st.markdown(f"""
       background: #FFFFFF !important;
       box-shadow: 0 3px 10px rgba(14,35,78,.05) !important;
     }}
-    .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.tier-pill) > [data-testid="column"] {{
+    .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(> [data-testid="column"]:nth-child(4)):has(.tier-pill) > [data-testid="column"] {{
       width: auto !important;
       min-width: 0 !important;
       flex: none !important;
@@ -1142,11 +1188,11 @@ st.markdown(f"""
       flex-direction: column !important;
       justify-content: center !important;
     }}
-    .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.tier-pill) > [data-testid="column"]:nth-child(1) {{ grid-area: student; }}
-    .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.tier-pill) > [data-testid="column"]:nth-child(2) {{ grid-area: reason; }}
-    .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.tier-pill) > [data-testid="column"]:nth-child(3) {{ grid-area: note; flex-direction: row !important; justify-content: flex-start !important; gap: .35rem; }}
-    .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.tier-pill) > [data-testid="column"]:nth-child(4) {{ grid-area: action; align-items: flex-end; }}
-    .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.tier-pill) > [data-testid="column"]:nth-child(3)::before {{ content: "Teacher note"; color: #5C6B84; font-size: .78rem; font-weight: 600; }}
+    .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(> [data-testid="column"]:nth-child(4)):has(.tier-pill) > [data-testid="column"]:nth-child(1) {{ grid-area: student; }}
+    .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(> [data-testid="column"]:nth-child(4)):has(.tier-pill) > [data-testid="column"]:nth-child(2) {{ grid-area: reason; }}
+    .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(> [data-testid="column"]:nth-child(4)):has(.tier-pill) > [data-testid="column"]:nth-child(3) {{ grid-area: note; flex-direction: row !important; justify-content: flex-start !important; gap: .35rem; }}
+    .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(> [data-testid="column"]:nth-child(4)):has(.tier-pill) > [data-testid="column"]:nth-child(4) {{ grid-area: action; align-items: flex-end; }}
+    .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(> [data-testid="column"]:nth-child(4)):has(.tier-pill) > [data-testid="column"]:nth-child(3)::before {{ content: "Teacher note"; color: #5C6B84; font-size: .78rem; font-weight: 600; }}
     .st-key-role_drawer {{ top: 4.75rem; right: .5rem; width: min(390px, calc(100vw - 1rem)); max-height: calc(100dvh - 5.25rem); padding: .75rem; border-radius: 22px; }}
     [data-testid="stDataFrame"], [data-testid="stTable"], [data-testid="stVegaLiteChart"], [data-testid="stArrowVegaLiteChart"], .stPlotlyChart {{ max-width: 100%; }}
     [data-testid="stDataFrame"], [data-testid="stTable"] {{ overflow-x: auto; -webkit-overflow-scrolling: touch; }}
@@ -1161,8 +1207,8 @@ st.markdown(f"""
     .stApp:has(#top-hook) .block-container {{ padding-left: .65rem; padding-right: .65rem; }}
     .stApp:has(#top-hook) .block-container > div[data-testid="stVerticalBlock"] > div[data-testid="stLayoutWrapper"]:nth-child(2) > div[data-testid="stHorizontalBlock"] {{
       display: grid !important;
-      grid-template-columns: minmax(0, 1fr) auto !important;
-      grid-template-areas: "brand login" "nav nav" !important;
+      grid-template-columns: minmax(84px, .8fr) minmax(0, 2fr) !important;
+      grid-template-areas: "brand nav" "login nav" !important;
       align-items: center !important;
       gap: .45rem !important;
     }}
@@ -1174,19 +1220,21 @@ st.markdown(f"""
     .stApp:has(#top-hook) .block-container > div[data-testid="stVerticalBlock"] > div[data-testid="stLayoutWrapper"]:nth-child(2) > div[data-testid="stHorizontalBlock"] [data-testid="column"]:nth-child(1) {{ grid-area: brand; }}
     .stApp:has(#top-hook) .block-container > div[data-testid="stVerticalBlock"] > div[data-testid="stLayoutWrapper"]:nth-child(2) > div[data-testid="stHorizontalBlock"] [data-testid="column"]:nth-child(2) {{ grid-area: nav; }}
     .stApp:has(#top-hook) .block-container > div[data-testid="stVerticalBlock"] > div[data-testid="stLayoutWrapper"]:nth-child(2) > div[data-testid="stHorizontalBlock"] [data-testid="column"]:nth-child(3) {{ grid-area: login; }}
-    .stApp:has(#top-hook) .edu-nav-pill-logo {{ width: 100%; height: 48px; min-height: 48px; padding: .2rem .55rem; }}
-    .stApp:has(#top-hook) .edu-nav-pill-logo img {{ width: auto !important; max-width: 100% !important; height: auto !important; max-height: 40px; }}
+    .stApp:has(#top-hook) .edu-nav-pill-logo {{ width: min(90px, 100%); height: 40px; min-height: 40px; padding: .1rem .35rem; }}
+    .stApp:has(#top-hook) .edu-nav-pill-logo img {{ width: auto !important; max-width: 100% !important; height: auto !important; max-height: 30px; }}
     .stApp:has(#top-hook) .block-container > div[data-testid="stVerticalBlock"] > div[data-testid="stLayoutWrapper"]:nth-child(2) > div[data-testid="stHorizontalBlock"] .stButton > button {{
-      min-width: 104px;
-      min-height: 48px;
-      height: 48px;
-      padding-left: .5rem;
-      padding-right: .5rem;
+      width: 100%;
+      min-width: 0;
+      min-height: 44px;
+      height: 44px;
+      padding-left: .3rem;
+      padding-right: .3rem;
+      font-size: .82rem;
       white-space: nowrap;
     }}
-    .stApp:has(#top-hook) .edu-nav-track {{ min-height: 48px; width: 100%; padding: .2rem; gap: 0; }}
+    .stApp:has(#top-hook) .edu-nav-track {{ min-height: 88px; height: 100%; width: 100%; padding: .25rem; gap: .1rem; flex-direction: row; justify-content: space-around; }}
     .stApp:has(#top-hook) .edu-nav-item,
-    .stApp:has(#top-hook) .edu-nav-active {{ flex: 1 1 0; padding: .38rem .2rem; font-size: clamp(.7rem, 3vw, .82rem); text-align: center; white-space: nowrap; }}
+    .stApp:has(#top-hook) .edu-nav-active {{ min-height: 44px; flex: 1 1 0; display: flex; align-items: center; justify-content: center; padding: .25rem .1rem; font-size: clamp(.66rem, 2.8vw, .8rem); text-align: center; white-space: nowrap; }}
     .stApp:has(#top-hook) .hero-gradient-box {{ min-height: 74svh; margin-left: -.65rem; margin-right: -.65rem; padding: 4vh .8rem; }}
     .stApp:has(#top-hook) .hero-mono-q {{ width: 100%; max-width: 16ch; font-size: clamp(1.5rem, 7vw, 2.35rem); line-height: 1.28; overflow-wrap: anywhere; }}
     .stApp:has(#top-hook) .hero-arrow-btn {{ width: 56px; height: 56px; font-size: 1.6rem; }}
@@ -1211,7 +1259,7 @@ st.markdown(f"""
     .stApp:has(#top-hook) .scene-story .story-copy > div:first-child {{ font-size: clamp(1.45rem, 7vw, 2rem) !important; letter-spacing: .05em !important; margin: 0 0 .35rem !important; }}
     .stApp:has(#top-hook) .scene-story .story-copy > div:nth-child(2) {{ max-width: 100% !important; font-size: clamp(.82rem, 3.5vw, 1rem) !important; line-height: 1.4 !important; letter-spacing: 0 !important; }}
     .stApp:has(#top-hook) .scene-story .story-cta {{ display: inline-flex; min-height: 44px; align-items: center; margin-top: .25rem; }}
-    .stApp:has(#top-hook) .scene-story .story-portrait {{ width: min(28vw, 112px) !important; max-height: 13svh; height: auto; margin: 0 auto; }}
+    .stApp:has(#top-hook) .scene-story .story-portrait {{ width: min(36vw, 136px) !important; max-height: none; height: auto !important; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 18%; border-radius: 14px; margin: 0 auto; }}
     .stApp:has(#top-hook) .scene-closing {{ padding: 4.5rem 1rem 1rem !important; }}
     .stApp:has(#top-hook) .scene-closing > div {{ display: flex !important; flex-direction: column !important; flex-wrap: nowrap !important; justify-content: center !important; align-items: stretch !important; gap: .8rem !important; }}
     .stApp:has(#top-hook) .scene-closing > div > div:first-child {{ min-width: 0 !important; text-align: center; }}
