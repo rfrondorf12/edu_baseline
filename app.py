@@ -1170,18 +1170,19 @@ st.markdown(f"""
       display: grid !important;
       grid-template-columns: minmax(0, 1fr) !important;
       grid-template-areas: "brand" "nav" "badge" !important;
-      gap: .65rem !important;
+      justify-items: center !important;
+      row-gap: 1.2rem !important;
     }}
     .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.edu-nav-pill-logo):has(.edu-nav-track):not(:has(.st-key-toggle_menu_btn)) > [data-testid="column"] {{
       width: 100% !important;
       min-width: 0 !important;
       flex: initial !important;
     }}
-    .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.edu-nav-pill-logo):has(.edu-nav-track):not(:has(.st-key-toggle_menu_btn)) > [data-testid="column"]:nth-child(1) {{ grid-area: brand; align-items: flex-start; }}
-    .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.edu-nav-pill-logo):has(.edu-nav-track):not(:has(.st-key-toggle_menu_btn)) > [data-testid="column"]:nth-child(2) {{ grid-area: nav; }}
+    .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.edu-nav-pill-logo):has(.edu-nav-track):not(:has(.st-key-toggle_menu_btn)) > [data-testid="column"]:nth-child(1) {{ grid-area: brand; align-items: center; text-align: center; padding-bottom: .6rem; }}
+    .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.edu-nav-pill-logo):has(.edu-nav-track):not(:has(.st-key-toggle_menu_btn)) > [data-testid="column"]:nth-child(2) {{ grid-area: nav; padding-bottom: .6rem; }}
     .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.edu-nav-pill-logo):has(.edu-nav-track):not(:has(.st-key-toggle_menu_btn)) > [data-testid="column"]:nth-child(3) {{ grid-area: badge; text-align: center; }}
     .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.edu-nav-pill-logo):has(.edu-nav-track):not(:has(.st-key-toggle_menu_btn)) > [data-testid="column"]:nth-child(4) {{ display: none !important; }}
-    .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.edu-nav-pill-logo):has(.edu-nav-track):not(:has(.st-key-toggle_menu_btn)) .edu-nav-pill-logo {{ width: min(210px, 100%); height: 48px; min-height: 48px; padding: .2rem .6rem; }}
+    .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.edu-nav-pill-logo):has(.edu-nav-track):not(:has(.st-key-toggle_menu_btn)) .edu-nav-pill-logo {{ width: min(210px, 100%); height: 48px; min-height: 48px; padding: .2rem .6rem; margin-inline: auto; }}
     .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.edu-nav-pill-logo):has(.edu-nav-track):not(:has(.st-key-toggle_menu_btn)) .edu-nav-pill-logo img {{ width: auto !important; max-width: 180px !important; height: auto !important; max-height: 40px; }}
     .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.edu-nav-pill-logo):has(.edu-nav-track):not(:has(.st-key-toggle_menu_btn)) .edu-nav-track {{ width: 100%; height: 48px; min-height: 48px; flex-direction: row; flex-wrap: nowrap; gap: .1rem; }}
     .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.edu-nav-pill-logo):has(.edu-nav-track):not(:has(.st-key-toggle_menu_btn)) .edu-nav-item,
