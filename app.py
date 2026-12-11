@@ -1205,10 +1205,15 @@ st.markdown(f"""
 
     /* Keep the landing-page slide sequence and scroll animation; fit each slide to a phone viewport. */
     .stApp:has(#top-hook) .block-container {{ padding-left: .65rem; padding-right: .65rem; }}
+    .stApp:has(#top-hook) .block-container > div[data-testid="stVerticalBlock"] > div[data-testid="stLayoutWrapper"]:nth-child(2) {{
+      position: static !important;
+      top: auto !important;
+      z-index: auto !important;
+    }}
     .stApp:has(#top-hook) .block-container > div[data-testid="stVerticalBlock"] > div[data-testid="stLayoutWrapper"]:nth-child(2) > div[data-testid="stHorizontalBlock"] {{
       display: grid !important;
       grid-template-columns: minmax(84px, .8fr) minmax(0, 2fr) !important;
-      grid-template-areas: "brand nav" "login nav" !important;
+      grid-template-areas: "brand nav" "login ." !important;
       align-items: center !important;
       gap: .45rem !important;
     }}
@@ -1220,19 +1225,24 @@ st.markdown(f"""
     .stApp:has(#top-hook) .block-container > div[data-testid="stVerticalBlock"] > div[data-testid="stLayoutWrapper"]:nth-child(2) > div[data-testid="stHorizontalBlock"] [data-testid="column"]:nth-child(1) {{ grid-area: brand; }}
     .stApp:has(#top-hook) .block-container > div[data-testid="stVerticalBlock"] > div[data-testid="stLayoutWrapper"]:nth-child(2) > div[data-testid="stHorizontalBlock"] [data-testid="column"]:nth-child(2) {{ grid-area: nav; }}
     .stApp:has(#top-hook) .block-container > div[data-testid="stVerticalBlock"] > div[data-testid="stLayoutWrapper"]:nth-child(2) > div[data-testid="stHorizontalBlock"] [data-testid="column"]:nth-child(3) {{ grid-area: login; }}
-    .stApp:has(#top-hook) .edu-nav-pill-logo {{ width: min(90px, 100%); height: 40px; min-height: 40px; padding: .1rem .35rem; }}
-    .stApp:has(#top-hook) .edu-nav-pill-logo img {{ width: auto !important; max-width: 100% !important; height: auto !important; max-height: 30px; }}
+    .stApp:has(#top-hook) .edu-nav-pill-logo {{ width: min(84px, 100%); height: 38px; min-height: 38px; padding: .1rem .3rem; }}
+    .stApp:has(#top-hook) .edu-nav-pill-logo img {{ width: auto !important; max-width: 100% !important; height: auto !important; max-height: 28px; }}
     .stApp:has(#top-hook) .block-container > div[data-testid="stVerticalBlock"] > div[data-testid="stLayoutWrapper"]:nth-child(2) > div[data-testid="stHorizontalBlock"] .stButton > button {{
-      width: 100%;
-      min-width: 0;
+      width: 100% !important;
+      min-width: 0 !important;
       min-height: 44px;
       height: 44px;
-      padding-left: .3rem;
-      padding-right: .3rem;
-      font-size: .82rem;
+      padding: .25rem .3rem !important;
+      font-size: .76rem;
+      background: {C_PEACH} !important;
+      color: {C_NAVY} !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      box-shadow: 0 2px 8px rgba(14,35,78,.1) !important;
       white-space: nowrap;
     }}
-    .stApp:has(#top-hook) .edu-nav-track {{ min-height: 88px; height: 100%; width: 100%; padding: .25rem; gap: .1rem; flex-direction: row; justify-content: space-around; }}
+    .stApp:has(#top-hook) .block-container > div[data-testid="stVerticalBlock"] > div[data-testid="stLayoutWrapper"]:nth-child(2) > div[data-testid="stHorizontalBlock"] .stButton > button::before {{ display: none !important; }}
+    .stApp:has(#top-hook) .edu-nav-track {{ min-height: 48px; height: 48px; width: 100%; padding: .2rem; gap: .1rem; flex-direction: row; justify-content: space-around; }}
     .stApp:has(#top-hook) .edu-nav-item,
     .stApp:has(#top-hook) .edu-nav-active {{ min-height: 44px; flex: 1 1 0; display: flex; align-items: center; justify-content: center; padding: .25rem .1rem; font-size: clamp(.66rem, 2.8vw, .8rem); text-align: center; white-space: nowrap; }}
     .stApp:has(#top-hook) .hero-gradient-box {{ min-height: 74svh; margin-left: -.65rem; margin-right: -.65rem; padding: 4vh .8rem; }}
