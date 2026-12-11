@@ -160,3 +160,21 @@
   - Refined the role-aware drawer as a floating overlay with expandable page links, including About, FAQs, and the story placeholder. Removed the redundant menu box and kept the full circular toggle as the click target.
   - Matched the toggle’s three navy strokes to the reference’s hamburger-to-X open/close motion, and replaced conflicting menu-header styling so drawer section headers stay white with navy text and the title retains its brand gradient across pages.
   - Kept these changes scoped to interface styling; dataset and data-processing behavior were not changed.
+- **01:26 ET — All Rights Reserved `LICENSE` added (Reese + Antigravity):**
+  - Added an `All Rights Reserved` `LICENSE` file to `IBMbuild` and pushed (`1c04850`) to `origin/main` so the repository carries explicit copyright protection.
+
+## 2026-12-09 — Helplines & Resources Page (Reese + IBM Bob)
+
+- **~20:48 ET — `page_helplines()` added to `app.py` (IBM Bob):**
+  - Added a new full Helplines & Resources page (`page_helplines`, registered as `"helplines"` in `PAGE_MAP`).
+  - Page includes 5 helplines (988 Suicide & Crisis Lifeline, Crisis Text Line, SAMHSA National Helpline, The Trevor Project, NAMI Helpline) sourced from `helplines-info.md`, each with contact info, description, an external link, and a collapsible "What to expect when contacting…" dropdown with detailed call/text expectations.
+  - 5 additional resource links added in a secondary section (HelpGuide, Active Minds, 988 Lifeline, CDC Mental Health).
+  - Page is role-aware: back button routes to Admin Home, Teacher Dashboard, or Main Page depending on session role; `top_bar` respects `show_search` and `show_menu_btn` for each role.
+  - Wired all existing resources entry points to the new page: **Drawer → 02 Resources → Helplines** (`drawer_resource_helplines`) previously routed to a `menu_placeholder`; now routes to `go("helplines")`. **Admin Home → `resources →` expander** gained a new `"View Helplines →"` button routing to `go("helplines")`.
+  - "Studies" drawer entry retained as `menu_placeholder` (placeholder for a future Research Studies page).
+
+## 2026-12-11 — Deployment & Hosting Guidance (Reese + Antigravity)
+
+- **17:13–17:19 ET — Free prototype hosting workflow verified (Reese + Antigravity):**
+  - Verified `requirements.txt` and `.streamlit/config.toml` in `IBMbuild` for Streamlit Community Cloud (`share.streamlit.io`) deployment from `rfrondorf12/edu_baseline` (`main` branch, `app.py`), enabling automatic redeploys on `git push` from future AI edits.
+

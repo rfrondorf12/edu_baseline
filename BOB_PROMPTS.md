@@ -31,3 +31,7 @@ Run these prompts in order inside IBM Bob in `/Users/reesefrondorf/Applied AI/AI
 > - `Teacher Report Form` uses the exact Low (`1 pt`), Mid (`2 pt`), and High (`5 pt`) observable-behavior buttons from `00_BOB_CONTEXT.md` §4, live score sum, and instant re-ranking on submit.
 > - Render secondary wireframe links (`FAQs`, `Resources`, `About`, `Messages`) as lightweight static cards/expanders—do NOT build separate backend/sub-apps for them.
 > - Verify with `python3 -c "import app"` (or `streamlit run app.py --server.headless true`) with zero runtime errors.
+
+
+
+cd "/Users/reesefrondorf/Applied AI/AI 101/IBMbuild" && python3 -m streamlit run app.py

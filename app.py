@@ -1735,7 +1735,7 @@ def top_bar(show_search=False, show_menu_btn=False):
     with c3:
         st.markdown('<div style="padding-top:6px;text-align:center;"><span class="demo-badge">Synthetic demo data</span></div>', unsafe_allow_html=True)
     with c4:
-        if st.session_state.role in {"admin", "teacher"}:
+        if show_menu_btn and st.session_state.role in {"admin", "teacher"}:
             if st.session_state.menu_open:
                 st.markdown('<span id="menu-toggle-open-marker" style="display:none"></span>', unsafe_allow_html=True)
             if st.button("Menu", key="toggle_menu_btn", use_container_width=False, help="Toggle menu"):
@@ -1810,10 +1810,12 @@ def admin_drawer_panel():
                     go("teacher_dashboard")
 
         with st.expander("02  Resources", expanded=False):
-            for label, destination in (("Helplines", "School counselor helplines"), ("Studies", "Research studies")):
-                if st.button(label, key=f"drawer_resource_{label.lower()}", use_container_width=True):
-                    st.session_state.menu_open = False
-                    go("menu_placeholder", menu_destination=destination)
+            if st.button("Helplines", key="drawer_resource_helplines", use_container_width=True):
+                st.session_state.menu_open = False
+                go("helplines")
+            if st.button("Studies", key="drawer_resource_studies", use_container_width=True):
+                st.session_state.menu_open = False
+                go("menu_placeholder", menu_destination="Research studies")
 
         with st.expander("03  About", expanded=False):
             for label, target in (("About / Main site", "main"), ("FAQs", "faqs"), ("The Story behind EduBaseline", "story_placeholder")):
@@ -2026,6 +2028,8 @@ def page_admin_home():
         with col_r:
             with st.expander("resources →", expanded=False):
                 st.write("School counselor helplines & early-warning research summaries (Cortes 2025, Marshall 2024, Xia & Chen 2026).")
+                if st.button("View Helplines →", key="admin_home_helplines_btn"):
+                    go("helplines")
             st.markdown(f"""
             <div class="edu-card">
               <h3 style="margin-top:0;">Messages</h3>
@@ -2656,8 +2660,153 @@ Every student in this demo (**40** fictional students × **10** weeks = **400** 
     render_footer()
 
 
+# ── PAGE 11: Helplines & Resources ───────────────────────────────────────────
+def page_helplines():
+    is_admin = st.session_state.role == "admin"
+    is_teacher = st.session_state.role == "teacher"
+    is_staff = is_admin or is_teacher
+    top_bar(show_search=is_admin, show_menu_btn=is_staff)
+
+    main_col = st.container()
+    with main_col:
+        back_target = "admin_home" if is_admin else ("teacher_dashboard" if is_teacher else "main")
+        back_label = "← Back to Admin Home" if is_admin else ("← Back to Teacher Dashboard" if is_teacher else "← Back to Main Page")
+        if st.button(back_label, key="helplines_back_btn"):
+            go(back_target)
+
+        st.markdown(f"""
+        <div class="edu-hero-banner" style="margin-top:0.5rem;">
+          <div>
+            <h2 style="color:#FFFFFF;margin:0 0 0.25rem 0;">Helplines &amp; Resources</h2>
+            <div style="opacity:0.88;">Crisis lines, counseling resources, and what to expect when you reach out.</div>
+          </div>
+        </div>
+        """, unsafe_allow_html=True)
+
+        st.markdown(f"""
+        <div class="edu-card-warm" style="margin-top:1rem;">
+          <strong>How to use this page:</strong> Search through the websites at these links for information on mental health helplines and what to expect when calling them.
+        </div>
+        """, unsafe_allow_html=True)
+
+        st.markdown("<div style='height:0.6rem'></div>", unsafe_allow_html=True)
+
+        HELPLINE_DATA = [
+            {
+                "name": "988 Suicide & Crisis Lifeline",
+                "contact": "Call or text <strong>988</strong>",
+                "description": "Free, confidential support for people in distress. Available 24/7 by call or text.",
+                "url": "https://988lifeline.org/get-help/what-to-expect#",
+                "url_label": "What to expect when you call 988 →",
+                "expect": """
+**When you call or text 988:**
+- You'll be greeted by an automated message, then connected to a trained crisis counselor — usually within a minute or two.
+- The counselor will listen without judgment and ask what's going on. You don't have to have all the answers.
+- They may ask questions like "Are you having thoughts of suicide?" to understand what kind of support you need.
+- The call is **confidential**. Emergency services are only contacted if the counselor believes there is imminent risk and no other way to keep you safe.
+- Calls typically last 15–45 minutes, though there's no time limit.
+- You can hang up at any time. You can also call back.
+                """,
+            },
+            {
+                "name": "Crisis Text Line",
+                "contact": "Text <strong>HOME</strong> to <strong>741741</strong>",
+                "description": "Free, 24/7 text-based crisis support. Connect with a trained crisis counselor via text.",
+                "url": "https://www.crisistextline.org/",
+                "url_label": "Learn more about Crisis Text Line →",
+                "expect": """
+**When you text HOME to 741741:**
+- You'll receive an automated reply, then be connected to a live trained Crisis Counselor within a few minutes.
+- The counselor will ask what's going on and work with you to reach a "calm and safe" state.
+- The conversation is **confidential**. The only exception is if the counselor determines there is imminent risk to your life or someone else's.
+- Texts are free on most carriers and do not appear as "Crisis Text Line" on your phone bill — they appear as a 741741 number.
+- You can stop the conversation at any time by texting STOP.
+                """,
+            },
+            {
+                "name": "SAMHSA National Helpline",
+                "contact": "Call <strong>1-800-662-4357</strong>",
+                "description": "Free, confidential, 24/7 treatment referral and information service for substance use and mental health disorders.",
+                "url": "https://www.samhsa.gov/find-help/national-helpline",
+                "url_label": "SAMHSA National Helpline info →",
+                "expect": """
+**When you call 1-800-662-HELP (4357):**
+- A trained information specialist answers immediately — no hold music, no waiting.
+- They will listen to your situation and provide referrals to local treatment facilities, support groups, and community-based organizations.
+- The service is **free and confidential**. You do not need to give your name.
+- Available in English and Spanish. Translation services available for other languages.
+- The specialist can also provide educational materials and guidance for family members.
+                """,
+            },
+            {
+                "name": "The Trevor Project (LGBTQ+ Youth)",
+                "contact": "Call <strong>1-866-488-7386</strong> · Text <strong>START</strong> to <strong>678-678</strong>",
+                "description": "Crisis intervention and suicide prevention for LGBTQ+ young people. Available 24/7.",
+                "url": "https://www.thetrevorproject.org/get-help/",
+                "url_label": "Get help from The Trevor Project →",
+                "expect": """
+**When you call or text The Trevor Project:**
+- You'll be connected to a trained Trevor counselor who has experience supporting LGBTQ+ youth.
+- They will listen to whatever you're going through — whether it's a crisis, questions about identity, bullying, family conflict, or anything else.
+- The conversation is **confidential** unless there is imminent risk of harm.
+- TrevorChat (online chat) is also available at thetrevorproject.org and typically connects in under 5 minutes.
+- There's no judgment — counselors are specifically trained to understand LGBTQ+ experiences.
+                """,
+            },
+            {
+                "name": "NAMI Helpline",
+                "contact": "Call <strong>1-800-950-6264</strong> · Text <strong>NAMI</strong> to <strong>741741</strong>",
+                "description": "National Alliance on Mental Illness helpline. Information, referrals, and support Mon–Fri, 10am–10pm ET.",
+                "url": "https://www.nami.org/help",
+                "url_label": "NAMI helpline info →",
+                "expect": """
+**When you call NAMI (1-800-950-NAMI):**
+- A trained volunteer or staff member will answer and listen to what you're going through.
+- They can provide information about mental health conditions, treatment options, and local resources.
+- This is **not** a crisis line — if you are in immediate danger, call 988 or 911.
+- The helpline is best for people seeking information, guidance on navigating the mental health system, or support for family members of someone struggling.
+- Available Monday–Friday, 10am–10pm ET. The texting option connects to Crisis Text Line for after-hours support.
+                """,
+            },
+        ]
+
+        RESOURCE_LINKS = [
+            ("HelpGuide: Calling a Helpline", "https://www.helpguide.org/mental-health/treatment/calling-a-helpline"),
+            ("HelpGuide: Find Help Near You", "https://www.helpguide.org/find-help"),
+            ("Active Minds: What Really Happens When You Reach Out to Crisis Lines", "https://activeminds.org/blog/what-really-happens-when-you-reach-out-to-crisis-lines/"),
+            ("988 Lifeline: What to Expect", "https://988lifeline.org/get-help/what-to-expect#"),
+            ("CDC: Mental Health — Caring for Yourself and Others", "https://www.cdc.gov/mental-health/caring/index.html"),
+        ]
+
+        st.markdown(f"<h3 style='color:{C_NAVY};margin-top:1.2rem;'>Helplines</h3>", unsafe_allow_html=True)
+
+        for hl in HELPLINE_DATA:
+            st.markdown(f"""
+            <div class="edu-card" style="margin-bottom:0.75rem;">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.5rem;">
+                <div>
+                  <div style="font-weight:800;font-size:1.05rem;color:{C_NAVY};">{hl['name']}</div>
+                  <div style="font-size:0.95rem;margin-top:0.2rem;">{hl['contact']}</div>
+                  <div style="font-size:0.88rem;color:#5C6B84;margin-top:0.25rem;">{hl['description']}</div>
+                </div>
+                <a href="{hl['url']}" target="_blank" style="font-size:0.82rem;color:{C_NAVY};white-space:nowrap;">{hl['url_label']}</a>
+              </div>
+            </div>
+            """, unsafe_allow_html=True)
+            with st.expander(f"What to expect when contacting {hl['name']} →"):
+                st.markdown(hl["expect"].strip())
+
+        st.markdown(f"<h3 style='color:{C_NAVY};margin-top:1.6rem;'>Additional Resources</h3>", unsafe_allow_html=True)
+        st.markdown('<div class="edu-card">', unsafe_allow_html=True)
+        for label, url in RESOURCE_LINKS:
+            st.markdown(f'<div style="padding:0.45rem 0;border-bottom:1px solid {C_BORDER};"><a href="{url}" target="_blank" style="color:{C_NAVY};font-weight:600;">{label}</a></div>', unsafe_allow_html=True)
+        st.markdown("</div>", unsafe_allow_html=True)
+
+    render_footer()
+
+
 def _page_menu_placeholder(title):
-    top_bar()
+    top_bar(show_menu_btn=st.session_state.role in {"admin", "teacher"})
     st.markdown(f"""
     <div class="edu-banner">
       <div style="font-size:.82rem;text-transform:uppercase;letter-spacing:.12em;opacity:.8;">EduBaseline</div>
@@ -2692,6 +2841,7 @@ PAGE_MAP = {
     "teacher_note_detail": page_teacher_note_detail,
     "teacher_dashboard":   page_teacher_dashboard,
     "teacher_report_form": page_teacher_report_form,
+    "helplines":           page_helplines,
     "story_placeholder":   page_story_placeholder,
     "menu_placeholder":    page_menu_placeholder,
 }
@@ -2713,5 +2863,11 @@ elif role is None and page in (ADMIN_ONLY_PAGES | TEACHER_ONLY_PAGES):
     st.rerun()
 
 PAGE_MAP.get(page, page_main)()
-if st.session_state.role in {"admin", "teacher"} and st.session_state.menu_open:
+if (
+    st.session_state.role in {"admin", "teacher"}
+    and page not in {"main", "admin_login", "teacher_login"}
+    and st.session_state.menu_open
+):
     admin_drawer_panel()
+elif st.session_state.menu_open:
+    st.session_state.menu_open = False
