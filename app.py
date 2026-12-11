@@ -1167,6 +1167,27 @@ st.markdown(f"""
     .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.st-key-toggle_menu_btn) .edu-nav-item,
     .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.st-key-toggle_menu_btn) .edu-nav-active {{ min-height: 44px; display: flex; align-items: center; justify-content: center; padding: .45rem .7rem; }}
     .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.st-key-toggle_menu_btn) [data-testid="column"]:nth-child(3) {{ text-align: center; }}
+    .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.edu-nav-pill-logo):has(.edu-nav-track):not(:has(.st-key-toggle_menu_btn)) {{
+      display: grid !important;
+      grid-template-columns: minmax(0, 1fr) !important;
+      grid-template-areas: "brand" "nav" "badge" !important;
+      gap: .65rem !important;
+    }}
+    .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.edu-nav-pill-logo):has(.edu-nav-track):not(:has(.st-key-toggle_menu_btn)) > [data-testid="column"] {{
+      width: 100% !important;
+      min-width: 0 !important;
+      flex: initial !important;
+    }}
+    .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.edu-nav-pill-logo):has(.edu-nav-track):not(:has(.st-key-toggle_menu_btn)) > [data-testid="column"]:nth-child(1) {{ grid-area: brand; align-items: flex-start; }}
+    .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.edu-nav-pill-logo):has(.edu-nav-track):not(:has(.st-key-toggle_menu_btn)) > [data-testid="column"]:nth-child(2) {{ grid-area: nav; }}
+    .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.edu-nav-pill-logo):has(.edu-nav-track):not(:has(.st-key-toggle_menu_btn)) > [data-testid="column"]:nth-child(3) {{ grid-area: badge; text-align: center; }}
+    .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.edu-nav-pill-logo):has(.edu-nav-track):not(:has(.st-key-toggle_menu_btn)) > [data-testid="column"]:nth-child(4) {{ display: none !important; }}
+    .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.edu-nav-pill-logo):has(.edu-nav-track):not(:has(.st-key-toggle_menu_btn)) .edu-nav-pill-logo {{ width: min(210px, 100%); height: 48px; min-height: 48px; padding: .2rem .6rem; }}
+    .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.edu-nav-pill-logo):has(.edu-nav-track):not(:has(.st-key-toggle_menu_btn)) .edu-nav-pill-logo img {{ width: auto !important; max-width: 180px !important; height: auto !important; max-height: 40px; }}
+    .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.edu-nav-pill-logo):has(.edu-nav-track):not(:has(.st-key-toggle_menu_btn)) .edu-nav-track {{ width: 100%; height: 48px; min-height: 48px; flex-direction: row; flex-wrap: nowrap; gap: .1rem; }}
+    .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.edu-nav-pill-logo):has(.edu-nav-track):not(:has(.st-key-toggle_menu_btn)) .edu-nav-item,
+    .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.edu-nav-pill-logo):has(.edu-nav-track):not(:has(.st-key-toggle_menu_btn)) .edu-nav-active {{ min-height: 44px; flex: 1 1 0; display: flex; align-items: center; justify-content: center; padding: .3rem .25rem; font-size: clamp(.82rem, 3.2vw, 1rem); white-space: nowrap; }}
+    .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.edu-nav-pill-logo):has(.edu-nav-track):not(:has(.st-key-toggle_menu_btn)) > [data-testid="column"]:nth-child(1) .stButton > button {{ width: fit-content !important; min-height: 40px; margin-top: .2rem; }}
     .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(> [data-testid="column"]:nth-child(4)):has(.edu-table-hdr) {{ display: none !important; }}
     .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(> [data-testid="column"]:nth-child(4)):has(.tier-pill) {{
       display: grid !important;
@@ -1206,16 +1227,18 @@ st.markdown(f"""
     /* Keep the landing-page slide sequence and scroll animation; fit each slide to a phone viewport. */
     .stApp:has(#top-hook) .block-container {{ padding-left: .65rem; padding-right: .65rem; }}
     .stApp:has(#top-hook) .block-container > div[data-testid="stVerticalBlock"] > div[data-testid="stLayoutWrapper"]:nth-child(2) {{
-      position: static !important;
-      top: auto !important;
-      z-index: auto !important;
+      position: sticky !important;
+      top: 0 !important;
+      z-index: 99 !important;
     }}
+    .stApp:has(#top-hook) .landing-sticky-stage {{ top: 7rem; height: calc(100svh - 7rem); }}
     .stApp:has(#top-hook) .block-container > div[data-testid="stVerticalBlock"] > div[data-testid="stLayoutWrapper"]:nth-child(2) > div[data-testid="stHorizontalBlock"] {{
       display: grid !important;
       grid-template-columns: minmax(84px, .8fr) minmax(0, 2fr) !important;
       grid-template-areas: "brand nav" "login ." !important;
       align-items: center !important;
-      gap: .45rem !important;
+      column-gap: .45rem !important;
+      row-gap: .75rem !important;
     }}
     .stApp:has(#top-hook) .block-container > div[data-testid="stVerticalBlock"] > div[data-testid="stLayoutWrapper"]:nth-child(2) > div[data-testid="stHorizontalBlock"] [data-testid="column"] {{
       width: auto !important;
