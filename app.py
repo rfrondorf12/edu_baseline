@@ -2257,12 +2257,6 @@ def page_admin_flags():
 
         with table_col:
             st.markdown(f'<div class="edu-card"><h3 style="margin-top:0;">Check-In Priority Queue ({len(filtered)})</h3>', unsafe_allow_html=True)
-            h1, h2, h3, h4 = st.columns([1.6, 4.4, 1.1, 1.1])
-            h1.markdown('<div class="edu-table-hdr">Student</div>', unsafe_allow_html=True)
-            h2.markdown('<div class="edu-table-hdr">Flag Type & Reason</div>', unsafe_allow_html=True)
-            h3.markdown('<div class="edu-table-hdr">Note?</div>', unsafe_allow_html=True)
-            h4.markdown('<div class="edu-table-hdr">Action</div>', unsafe_allow_html=True)
-
             if not filtered:
                 st.info("No students match the selected filters.")
             else:
