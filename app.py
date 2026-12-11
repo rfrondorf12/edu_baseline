@@ -1107,11 +1107,63 @@ st.markdown(f"""
   }}
 
   @media (max-width: 780px) {{
-    .block-container {{ padding-left: 1rem; padding-right: 1rem; }}
-    .stApp:has(#top-hook) .block-container {{ padding-left: .8rem; padding-right: .8rem; }}
+    .block-container {{ max-width: 100%; padding: .75rem .8rem 2rem; box-sizing: border-box; }}
+    h1 {{ font-size: clamp(1.75rem, 7vw, 2.4rem); }}
+    h2 {{ font-size: clamp(1.45rem, 6vw, 2rem); }}
+    h3 {{ font-size: clamp(1.2rem, 5vw, 1.55rem); }}
+    [data-testid="stHorizontalBlock"] [data-testid="column"] {{ min-width: 0 !important; }}
+    [data-testid="stMarkdownContainer"] {{ min-width: 0; overflow-wrap: anywhere; }}
+    .edu-nav-pill-logo {{ width: auto; min-height: 48px; height: 48px; padding: .2rem .55rem; }}
+    .edu-nav-pill-logo img {{ width: auto !important; max-width: min(64vw, 220px) !important; height: auto !important; max-height: 40px; }}
+    .edu-card, .edu-card-warm, .edu-hero-banner, .edu-banner {{ max-width: 100%; min-width: 0; box-sizing: border-box; overflow-wrap: anywhere; }}
+    .edu-card, .edu-card-warm {{ padding: 1rem; border-radius: 16px; }}
+    .edu-hero-banner {{ flex-direction: column; align-items: stretch; gap: 1rem; padding: 1.2rem; }}
+    .edu-stat-ring {{ width: 68px; height: 68px; font-size: 1.35rem; border-width: 4px; }}
+    .edu-footer {{ align-items: flex-start; flex-direction: column; gap: .5rem; }}
+    .edu-table-hdr {{ font-size: .68rem; overflow-wrap: anywhere; }}
+    .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.edu-table-hdr) {{ display: none !important; }}
+    .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.tier-pill) {{
+      display: grid !important;
+      grid-template-columns: minmax(0, 1fr) auto !important;
+      grid-template-areas: "student action" "reason reason" "note note" !important;
+      gap: .45rem .7rem !important;
+      margin: 0 0 .65rem !important;
+      padding: .75rem !important;
+      border: 1px solid {C_BORDER} !important;
+      border-radius: 14px !important;
+      background: #FFFFFF !important;
+      box-shadow: 0 3px 10px rgba(14,35,78,.05) !important;
+    }}
+    .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.tier-pill) > [data-testid="column"] {{
+      width: auto !important;
+      min-width: 0 !important;
+      flex: none !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: center !important;
+    }}
+    .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.tier-pill) > [data-testid="column"]:nth-child(1) {{ grid-area: student; }}
+    .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.tier-pill) > [data-testid="column"]:nth-child(2) {{ grid-area: reason; }}
+    .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.tier-pill) > [data-testid="column"]:nth-child(3) {{ grid-area: note; flex-direction: row !important; justify-content: flex-start !important; gap: .35rem; }}
+    .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.tier-pill) > [data-testid="column"]:nth-child(4) {{ grid-area: action; align-items: flex-end; }}
+    .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.tier-pill) > [data-testid="column"]:nth-child(3)::before {{ content: "Teacher note"; color: #5C6B84; font-size: .78rem; font-weight: 600; }}
+    .st-key-role_drawer {{ top: 4.75rem; right: .5rem; width: min(390px, calc(100vw - 1rem)); max-height: calc(100dvh - 5.25rem); padding: .75rem; border-radius: 22px; }}
+    [data-testid="stDataFrame"], [data-testid="stTable"], [data-testid="stVegaLiteChart"], [data-testid="stArrowVegaLiteChart"], .stPlotlyChart {{ max-width: 100%; }}
+    [data-testid="stDataFrame"], [data-testid="stTable"] {{ overflow-x: auto; -webkit-overflow-scrolling: touch; }}
+    .stButton > button, [data-testid="stDownloadButton"] button {{ min-height: 44px; height: auto; padding: .65rem 1rem; line-height: 1.2; white-space: normal; }}
+    .stTextInput input, .stTextArea textarea, .stSelectbox [data-baseweb="select"] > div, .stNumberInput input {{ min-height: 44px; font-size: 16px !important; }}
+    [data-testid="stExpander"] summary {{ min-height: 44px; display: flex; align-items: center; }}
+    [data-testid="stCheckbox"] label[data-baseweb="checkbox"] {{ min-height: 44px; }}
+    .note-timeline-strip {{ gap: .75rem; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; }}
+    .note-tooltip-bubble {{ white-space: normal; width: min(72vw, 280px); }}
+
+    /* Keep the landing-page slide sequence and scroll animation; fit each slide to a phone viewport. */
+    .stApp:has(#top-hook) .block-container {{ padding-left: .65rem; padding-right: .65rem; }}
     .stApp:has(#top-hook) .block-container > div[data-testid="stVerticalBlock"] > div[data-testid="stLayoutWrapper"]:nth-child(2) > div[data-testid="stHorizontalBlock"] {{
       display: grid !important;
-      grid-template-columns: 76px minmax(0, 1fr) 108px !important;
+      grid-template-columns: minmax(0, 1fr) auto !important;
+      grid-template-areas: "brand login" "nav nav" !important;
+      align-items: center !important;
       gap: .45rem !important;
     }}
     .stApp:has(#top-hook) .block-container > div[data-testid="stVerticalBlock"] > div[data-testid="stLayoutWrapper"]:nth-child(2) > div[data-testid="stHorizontalBlock"] [data-testid="column"] {{
@@ -1119,25 +1171,57 @@ st.markdown(f"""
       min-width: 0 !important;
       flex: initial !important;
     }}
+    .stApp:has(#top-hook) .block-container > div[data-testid="stVerticalBlock"] > div[data-testid="stLayoutWrapper"]:nth-child(2) > div[data-testid="stHorizontalBlock"] [data-testid="column"]:nth-child(1) {{ grid-area: brand; }}
+    .stApp:has(#top-hook) .block-container > div[data-testid="stVerticalBlock"] > div[data-testid="stLayoutWrapper"]:nth-child(2) > div[data-testid="stHorizontalBlock"] [data-testid="column"]:nth-child(2) {{ grid-area: nav; }}
+    .stApp:has(#top-hook) .block-container > div[data-testid="stVerticalBlock"] > div[data-testid="stLayoutWrapper"]:nth-child(2) > div[data-testid="stHorizontalBlock"] [data-testid="column"]:nth-child(3) {{ grid-area: login; }}
+    .stApp:has(#top-hook) .edu-nav-pill-logo {{ width: 100%; height: 48px; min-height: 48px; padding: .2rem .55rem; }}
+    .stApp:has(#top-hook) .edu-nav-pill-logo img {{ width: auto !important; max-width: 100% !important; height: auto !important; max-height: 40px; }}
     .stApp:has(#top-hook) .block-container > div[data-testid="stVerticalBlock"] > div[data-testid="stLayoutWrapper"]:nth-child(2) > div[data-testid="stHorizontalBlock"] .stButton > button {{
-      min-width: 108px;
+      min-width: 104px;
+      min-height: 48px;
+      height: 48px;
       padding-left: .5rem;
       padding-right: .5rem;
       white-space: nowrap;
     }}
-    .stApp:has(#top-hook) .edu-nav-track {{ min-height: 48px; padding: .2rem; gap: 0; }}
+    .stApp:has(#top-hook) .edu-nav-track {{ min-height: 48px; width: 100%; padding: .2rem; gap: 0; }}
     .stApp:has(#top-hook) .edu-nav-item,
-    .stApp:has(#top-hook) .edu-nav-active {{ padding: .38rem .35rem; font-size: .76rem; white-space: nowrap; }}
-    .hero-gradient-box {{ min-height: 74svh; margin-left: -.8rem; margin-right: -.8rem; padding: 4vh .8rem; }}
-    .hero-mono-q {{ font-size: clamp(2rem, 8vw, 3.3rem); }}
+    .stApp:has(#top-hook) .edu-nav-active {{ flex: 1 1 0; padding: .38rem .2rem; font-size: clamp(.7rem, 3vw, .82rem); text-align: center; white-space: nowrap; }}
+    .stApp:has(#top-hook) .hero-gradient-box {{ min-height: 74svh; margin-left: -.65rem; margin-right: -.65rem; padding: 4vh .8rem; }}
+    .stApp:has(#top-hook) .hero-mono-q {{ width: 100%; max-width: 16ch; font-size: clamp(1.5rem, 7vw, 2.35rem); line-height: 1.28; overflow-wrap: anywhere; }}
+    .stApp:has(#top-hook) .hero-arrow-btn {{ width: 56px; height: 56px; font-size: 1.6rem; }}
+    .stApp:has(#top-hook) .scene-welcome {{ padding: 4.5rem 1rem 1rem !important; }}
+    .stApp:has(#top-hook) .scene-welcome > div {{ width: 100%; max-height: 100%; display: flex !important; flex-direction: column !important; flex-wrap: nowrap !important; justify-content: center !important; align-items: center !important; gap: .7rem !important; }}
+    .stApp:has(#top-hook) .scene-welcome > div > div {{ width: 100%; min-width: 0 !important; flex: 0 0 auto !important; }}
+    .stApp:has(#top-hook) .scene-welcome > div > div:first-child img {{ width: auto !important; max-width: min(56vw, 210px) !important; max-height: 15svh; height: auto !important; }}
+    .stApp:has(#top-hook) .scene-welcome .welcome-spaced {{ font-size: clamp(1rem, 4.4vw, 1.45rem) !important; letter-spacing: .2em; margin-bottom: .25rem; }}
+    .stApp:has(#top-hook) .scene-welcome .mono-bullet {{ font-size: clamp(.82rem, 3.5vw, 1rem) !important; line-height: 1.35 !important; margin-bottom: .48rem !important; overflow-wrap: anywhere; }}
+    .stApp:has(#top-hook) .scene-welcome .welcome-demo-btn {{ display: inline-flex; min-height: 44px; align-items: center; justify-content: center; margin-top: .15rem; padding: .55rem 1rem; font-size: .95rem; }}
+    .stApp:has(#top-hook) .scene-numbers {{ padding: 1rem .6rem !important; }}
+    .stApp:has(#top-hook) .scene-numbers .stats-heading {{ top: 8vh; padding: 0 .25rem; }}
+    .stApp:has(#top-hook) .scene-numbers .stats-disclaimer {{ max-width: 92vw; margin: .35rem auto 0; font-size: clamp(.72rem, 3vw, .86rem); }}
+    .stApp:has(#top-hook) .scene-numbers .peach-arch {{ width: 96vw; height: 49svh; min-height: 0; }}
+    .stApp:has(#top-hook) .scene-numbers .number-metric {{ padding-top: 4vh; }}
+    .stApp:has(#top-hook) .scene-numbers .arch-big-num {{ font-size: clamp(5rem, 20vw, 8rem); line-height: .9; }}
+    .stApp:has(#top-hook) .scene-numbers .arch-sub {{ font-size: clamp(.82rem, 3.4vw, 1rem); }}
+    .stApp:has(#top-hook) .scene-story {{ padding: 4.5rem 1rem 1rem !important; }}
+    .stApp:has(#top-hook) .scene-story > div {{ max-height: 100%; display: flex !important; flex-direction: column !important; flex-wrap: nowrap !important; justify-content: center !important; gap: .55rem !important; text-align: center; }}
+    .stApp:has(#top-hook) .scene-story .story-mark img {{ width: auto; height: min(13svh, 88px) !important; max-width: 28vw; }}
+    .stApp:has(#top-hook) .scene-story .story-copy {{ width: 100%; min-width: 0 !important; flex: 0 0 auto !important; }}
+    .stApp:has(#top-hook) .scene-story .story-copy > div:first-child {{ font-size: clamp(1.45rem, 7vw, 2rem) !important; letter-spacing: .05em !important; margin: 0 0 .35rem !important; }}
+    .stApp:has(#top-hook) .scene-story .story-copy > div:nth-child(2) {{ max-width: 100% !important; font-size: clamp(.82rem, 3.5vw, 1rem) !important; line-height: 1.4 !important; letter-spacing: 0 !important; }}
+    .stApp:has(#top-hook) .scene-story .story-cta {{ display: inline-flex; min-height: 44px; align-items: center; margin-top: .25rem; }}
+    .stApp:has(#top-hook) .scene-story .story-portrait {{ width: min(28vw, 112px) !important; max-height: 13svh; height: auto; margin: 0 auto; }}
+    .stApp:has(#top-hook) .scene-closing {{ padding: 4.5rem 1rem 1rem !important; }}
+    .stApp:has(#top-hook) .scene-closing > div {{ display: flex !important; flex-direction: column !important; flex-wrap: nowrap !important; justify-content: center !important; align-items: stretch !important; gap: .8rem !important; }}
+    .stApp:has(#top-hook) .scene-closing > div > div:first-child {{ min-width: 0 !important; text-align: center; }}
+    .stApp:has(#top-hook) .scene-closing > div > div:first-child img {{ width: auto !important; max-width: min(68vw, 250px) !important; max-height: 17svh; height: auto !important; }}
+    .stApp:has(#top-hook) .closing-navy-card {{ width: 100%; min-width: 0 !important; padding: 1rem; border-radius: 22px; }}
+    .stApp:has(#top-hook) .closing-active-pill, .stApp:has(#top-hook) .closing-menu-link {{ min-height: 44px; display: flex; align-items: center; justify-content: center; }}
     .stApp:has(#top-hook) .navy-welcome-box,
     .stApp:has(#top-hook) .story-gradient-box,
     .stApp:has(#top-hook) .closing-gradient-box {{ padding-left: 1rem; padding-right: 1rem; }}
-    .stApp:has(#top-hook) .peach-arch {{ width: 96vw; min-height: 38svh; }}
-    .stApp:has(#top-hook) .closing-navy-card {{ min-width: 100% !important; padding: 2rem 1.5rem; border-radius: 28px; }}
-    .stApp:has(#top-hook) .arch-big-num {{ font-size: clamp(9rem, 42vw, 14rem); }}
-    .stApp:has(#top-hook) .story-portrait {{ width: min(68vw, 260px); margin: 0 auto; }}
-    .edu-footer {{ align-items: flex-start; flex-direction: column; gap: .5rem; }}
+    .stApp:has(#top-hook) .hero-transition-circle {{ width: 112vmin; }}
   }}
   /* Selection & filter checkboxes matching teacher-report-selection-buttons-ux.mov */
   [data-testid="stCheckbox"] {{
