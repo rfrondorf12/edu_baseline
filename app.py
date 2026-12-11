@@ -1031,24 +1031,23 @@ st.markdown(f"""
   .stApp:has(#top-hook) .hero-transition-circle {{
     position: absolute;
     z-index: 6;
-    width: 92vmin;
+    width: 160vmax;
     aspect-ratio: 1;
     left: 50%; top: 50%;
     border-radius: 50%;
-    clip-path: circle(50% at 50% 50%);
     pointer-events: none;
-    background: {C_NAVY};
-    transform: translate(-50%, -50%) scale(.02);
+    background: linear-gradient(180deg, #78B9F7 0%, #C6DDF2 48%, #FBE4D2 100%);
+    transform: translate(-50%, -50%) scale(1);
     opacity: 0;
     animation: circleBetweenSlides 1s linear both;
     animation-timeline: --landing-scroll;
     animation-range: 0% 100%;
   }}
   @keyframes circleBetweenSlides {{
-    0%, 3% {{ opacity: 0; transform: translate(-50%, -50%) scale(.02); }}
-    7%, 9% {{ opacity: 1; transform: translate(-50%, -50%) scale(1); }}
-    18% {{ opacity: 0; transform: translate(-50%, -50%) scale(.02); }}
-    100% {{ opacity: 0; transform: translate(-50%, -50%) scale(.02); }}
+    0%, 7% {{ opacity: 0; transform: translate(-50%, -50%) scale(1); }}
+    9% {{ opacity: 1; transform: translate(-50%, -50%) scale(1); }}
+    18% {{ opacity: 1; transform: translate(-50%, -50%) scale(.02); }}
+    20%, 100% {{ opacity: 0; transform: translate(-50%, -50%) scale(.02); }}
   }}
   .stApp:has(#top-hook) .scene-hero .hero-mono-q {{ color: {C_NAVY}; width: min(92vw, 1400px); max-width: 92vw; font-size: clamp(1.3rem, 2.1vw, 3.9rem); line-height: 1.22; position: relative; z-index: 2; }}
   .stApp:has(#top-hook) .scene-hero .hero-mono-q {{ color: {C_NAVY}; animation: heroQuestionColor 1s linear both; animation-timeline: --landing-scroll; animation-range: 0% 100%; }}
@@ -1302,7 +1301,6 @@ st.markdown(f"""
     .stApp:has(#top-hook) .navy-welcome-box,
     .stApp:has(#top-hook) .story-gradient-box,
     .stApp:has(#top-hook) .closing-gradient-box {{ padding-left: 1rem; padding-right: 1rem; }}
-    .stApp:has(#top-hook) .hero-transition-circle {{ width: 112vmin; }}
   }}
   /* Selection & filter checkboxes matching teacher-report-selection-buttons-ux.mov */
   [data-testid="stCheckbox"] {{
