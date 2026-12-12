@@ -1077,6 +1077,7 @@ st.markdown(f"""
   .stApp:has(#top-hook) .scene-story > div,
   .stApp:has(#top-hook) .scene-closing > div {{ width: min(100%, 2300px); margin-inline: auto; }}
   @media (min-width: 781px) {{
+    .st-key-role_drawer .st-key-role_drawer_close {{ display: none !important; }}
     .stApp:has(#top-hook) .block-container > div[data-testid="stVerticalBlock"] > div[data-testid="stLayoutWrapper"]:nth-child(2) {{ top: 0; width: 100vw; margin-left: calc(50% - 50vw); box-sizing: border-box; padding: .4rem max(3vw, calc((100vw - 1560px) / 2)); }}
     .stApp:has(#top-hook) .block-container > div[data-testid="stVerticalBlock"] > div[data-testid="stLayoutWrapper"]:nth-child(2) > div[data-testid="stHorizontalBlock"] {{ transform: translateX(10vw); }}
     .stApp:has(#top-hook) .scene-welcome > div {{ align-items: flex-start !important; }}
@@ -1106,7 +1107,11 @@ st.markdown(f"""
   }}
 
   @media (max-width: 780px) {{
-    .block-container {{ max-width: 100%; padding: 3rem .8rem 2rem; box-sizing: border-box; }}
+    html, body {{ max-width: 100%; overflow-x: clip; }}
+    .stApp, .stAppViewContainer, .stMain {{ max-width: 100vw; overflow-x: clip; }}
+    .block-container {{ width: 100%; max-width: 100%; padding: 1rem .8rem 2rem; box-sizing: border-box; }}
+    .stApp:not(:has(#top-hook)) .block-container {{ padding-bottom: calc(8rem + env(safe-area-inset-bottom)); }}
+    .stApp header[data-testid="stHeader"], .stApp [data-testid="stToolbar"] {{ display: none !important; }}
     h1 {{ font-size: clamp(1.75rem, 7vw, 2.4rem); }}
     h2 {{ font-size: clamp(1.45rem, 6vw, 2rem); }}
     h3 {{ font-size: clamp(1.2rem, 5vw, 1.55rem); }}
@@ -1150,22 +1155,29 @@ st.markdown(f"""
       grid-template-columns: minmax(0, 1fr) 48px !important;
       grid-template-areas: "brand menu" "nav nav" "badge badge" !important;
       align-items: center !important;
-      gap: .5rem !important;
+      column-gap: .6rem !important;
+      row-gap: .65rem !important;
     }}
     .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.st-key-toggle_menu_btn) > [data-testid="column"] {{
-      width: auto !important;
+      width: 100% !important;
       min-width: 0 !important;
-      flex: initial !important;
+      flex: none !important;
     }}
-    .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.st-key-toggle_menu_btn) > [data-testid="column"]:nth-child(1) {{ grid-area: brand; }}
+    .stApp:not(:has(#top-hook)) .block-container > div[data-testid="stVerticalBlock"] > div[data-testid="stLayoutWrapper"]:has(.st-key-toggle_menu_btn) {{ position: sticky; top: env(safe-area-inset-top); z-index: 90; padding: .35rem 0 .55rem; background: rgba(247,250,253,.96); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid rgba(14,35,78,.08); }}
+    .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.st-key-toggle_menu_btn) > [data-testid="column"]:nth-child(1) {{ grid-area: brand; display: flex !important; align-items: center !important; justify-content: center !important; }}
     .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.st-key-toggle_menu_btn) > [data-testid="column"]:nth-child(2) {{ grid-area: nav; }}
-    .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.st-key-toggle_menu_btn) > [data-testid="column"]:nth-child(3) {{ grid-area: badge; }}
-    .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.st-key-toggle_menu_btn) > [data-testid="column"]:nth-child(4) {{ grid-area: menu; }}
-    .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.st-key-toggle_menu_btn) .edu-nav-pill-logo img {{ max-width: 190px !important; max-height: 42px; }}
+    .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.st-key-toggle_menu_btn) > [data-testid="column"]:nth-child(3) {{ grid-area: badge; text-align: center; }}
+    .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.st-key-toggle_menu_btn) > [data-testid="column"]:nth-child(4) {{ grid-area: menu; display: flex !important; align-items: center !important; justify-content: center !important; }}
+    .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.st-key-toggle_menu_btn) .edu-nav-pill-logo {{ width: min(168px, 100%) !important; min-height: 46px !important; height: 46px !important; margin-inline: auto; padding: .2rem .5rem; }}
+    .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.st-key-toggle_menu_btn) .edu-nav-pill-logo img {{ width: auto !important; max-width: min(148px, 100%) !important; max-height: 38px !important; height: auto !important; }}
+    .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.st-key-toggle_menu_btn) .st-key-toggle_menu_btn {{ width: 48px !important; min-width: 48px !important; justify-content: center !important; }}
+    .stApp:not(:has(#top-hook)) .st-key-toggle_menu_btn button > div > p {{ text-indent: -100vw !important; white-space: nowrap !important; }}
     .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.st-key-toggle_menu_btn) .edu-nav-track {{ width: 100%; flex-wrap: wrap; justify-content: center; gap: .2rem; }}
     .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.st-key-toggle_menu_btn) .edu-nav-item,
     .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.st-key-toggle_menu_btn) .edu-nav-active {{ min-height: 44px; display: flex; align-items: center; justify-content: center; padding: .45rem .7rem; }}
     .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.st-key-toggle_menu_btn) [data-testid="column"]:nth-child(3) {{ text-align: center; }}
+    .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.st-key-toggle_menu_btn):has(#search-bar-marker) {{ grid-template-areas: "brand menu" "search search" "badge badge" !important; }}
+    .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.st-key-toggle_menu_btn):has(#search-bar-marker) > [data-testid="column"]:nth-child(2) {{ grid-area: search; }}
     .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(.edu-nav-pill-logo):has(.edu-nav-track):not(:has(.st-key-toggle_menu_btn)) {{
       display: grid !important;
       grid-template-columns: minmax(0, 1fr) !important;
@@ -1214,7 +1226,14 @@ st.markdown(f"""
     .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(> [data-testid="column"]:nth-child(4)):has(.tier-pill) > [data-testid="column"]:nth-child(3) {{ grid-area: note; flex-direction: row !important; justify-content: flex-start !important; gap: .35rem; }}
     .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(> [data-testid="column"]:nth-child(4)):has(.tier-pill) > [data-testid="column"]:nth-child(4) {{ grid-area: action; align-items: flex-end; }}
     .stApp:not(:has(#top-hook)) [data-testid="stHorizontalBlock"]:has(> [data-testid="column"]:nth-child(4)):has(.tier-pill) > [data-testid="column"]:nth-child(3)::before {{ content: "Teacher note"; color: #5C6B84; font-size: .78rem; font-weight: 600; }}
-    .st-key-role_drawer {{ top: 4.75rem; right: .5rem; width: min(390px, calc(100vw - 1rem)); max-height: calc(100dvh - 5.25rem); padding: .75rem; border-radius: 22px; }}
+    .st-key-role_drawer {{ top: calc(env(safe-area-inset-top) + .5rem); right: .5rem; left: .5rem; width: auto; max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 1rem); overflow-y: auto; overscroll-behavior: contain; z-index: 10000; padding: .75rem; border-radius: 22px; }}
+    .st-key-role_drawer .role-drawer-heading {{ position: sticky; top: -.75rem; z-index: 2; margin: -.75rem -.75rem .75rem; padding: .8rem 3.5rem .8rem .9rem; border-radius: 20px 20px 12px 12px; box-shadow: 0 3px 12px rgba(14,35,78,.08); }}
+    .st-key-role_drawer .st-key-role_drawer_close {{ position: absolute !important; top: 1rem; right: 1rem; z-index: 4; width: 42px; height: 42px; }}
+    .st-key-role_drawer .st-key-role_drawer_close button {{ width: 42px !important; min-width: 42px !important; height: 42px !important; min-height: 42px !important; padding: 0 !important; border-radius: 50% !important; background: #FFFFFF !important; color: {C_NAVY} !important; font-size: 1.6rem !important; line-height: 1 !important; box-shadow: 0 2px 8px rgba(14,35,78,.1) !important; }}
+    .st-key-role_drawer .st-key-role_drawer_close button p {{ margin: 0 !important; }}
+    .st-key-flags_filter_card {{ width: 100%; box-sizing: border-box; padding: .85rem; margin-bottom: 1rem; border: 1px solid {C_BORDER}; border-radius: 16px; background: #FFFFFF; }}
+    .st-key-flags_filter_card .flags-filter-heading {{ margin: 0 0 .75rem !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: transparent !important; }}
+    .st-key-flags_filter_card h4 {{ margin: 0 !important; }}
     [data-testid="stDataFrame"], [data-testid="stTable"], [data-testid="stVegaLiteChart"], [data-testid="stArrowVegaLiteChart"], .stPlotlyChart {{ max-width: 100%; }}
     [data-testid="stDataFrame"], [data-testid="stTable"] {{ overflow-x: auto; -webkit-overflow-scrolling: touch; }}
     .stButton > button, [data-testid="stDownloadButton"] button {{ min-height: 44px; height: auto; padding: .65rem 1rem; line-height: 1.2; white-space: normal; }}
@@ -1223,22 +1242,35 @@ st.markdown(f"""
     [data-testid="stCheckbox"] label[data-baseweb="checkbox"] {{ min-height: 44px; }}
     .note-timeline-strip {{ gap: .75rem; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; }}
     .note-tooltip-bubble {{ white-space: normal; width: min(72vw, 280px); }}
+    .stApp:not(:has(#top-hook)) .block-container > div[data-testid="stVerticalBlock"] > div[data-testid="stLayoutWrapper"]:has(.edu-nav-pill-logo):has(.edu-nav-track) {{ position: sticky; top: env(safe-area-inset-top); z-index: 80; margin: 0 -.8rem; padding: .35rem .8rem .55rem; background: rgba(247,250,253,.96); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid rgba(14,35,78,.08); }}
+    [data-testid="stVerticalBlock"]:has(> .element-container #login-card-marker) {{ padding: 1.25rem 1rem 1rem !important; border-radius: 18px !important; }}
+    [data-testid="stVerticalBlock"]:has(> .element-container #login-card-marker) h1 {{ font-size: clamp(1.45rem, 6vw, 1.8rem) !important; line-height: 1.18 !important; margin: .25rem 0 .85rem !important; text-align: center; }}
 
     /* Keep the landing-page slide sequence and scroll animation; fit each slide to a phone viewport. */
     .stApp:has(#top-hook) .block-container {{ padding-left: .65rem; padding-right: .65rem; }}
     .stApp:has(#top-hook) .block-container > div[data-testid="stVerticalBlock"] > div[data-testid="stLayoutWrapper"]:nth-child(2) {{
       position: sticky !important;
-      top: 0 !important;
+      top: env(safe-area-inset-top) !important;
       z-index: 99 !important;
+      background: transparent !important;
+      border-bottom: 0 !important;
     }}
+    .stApp:has(#top-hook) .landing-scroll-track {{ width: calc(100% + 1.3rem); margin-left: -.65rem; margin-right: -.65rem; overflow-x: clip; }}
+    .stApp:has(#top-hook) .landing-sticky-stage {{ width: 100%; max-width: 100%; margin-left: 0; left: auto; overflow: clip; }}
+    .stApp:has(#top-hook) .landing-scene,
+    .stApp:has(#top-hook) .hero-gradient-box,
+    .stApp:has(#top-hook) .navy-welcome-box,
+    .stApp:has(#top-hook) .sky-numbers-box,
+    .stApp:has(#top-hook) .story-gradient-box,
+    .stApp:has(#top-hook) .closing-gradient-box {{ width: 100%; max-width: 100%; margin-left: 0; margin-right: 0; }}
     .stApp:has(#top-hook) .landing-sticky-stage {{ top: 7rem; height: calc(100svh - 7rem); }}
     .stApp:has(#top-hook) .block-container > div[data-testid="stVerticalBlock"] > div[data-testid="stLayoutWrapper"]:nth-child(2) > div[data-testid="stHorizontalBlock"] {{
       display: grid !important;
-      grid-template-columns: minmax(84px, .8fr) minmax(0, 2fr) !important;
+      grid-template-columns: minmax(96px, .95fr) minmax(0, 2.2fr) !important;
       grid-template-areas: "brand nav" "login ." !important;
       align-items: center !important;
-      column-gap: .45rem !important;
-      row-gap: .75rem !important;
+      column-gap: .6rem !important;
+      row-gap: .5rem !important;
     }}
     .stApp:has(#top-hook) .block-container > div[data-testid="stVerticalBlock"] > div[data-testid="stLayoutWrapper"]:nth-child(2) > div[data-testid="stHorizontalBlock"] [data-testid="column"] {{
       width: auto !important;
@@ -1248,13 +1280,13 @@ st.markdown(f"""
     .stApp:has(#top-hook) .block-container > div[data-testid="stVerticalBlock"] > div[data-testid="stLayoutWrapper"]:nth-child(2) > div[data-testid="stHorizontalBlock"] [data-testid="column"]:nth-child(1) {{ grid-area: brand; }}
     .stApp:has(#top-hook) .block-container > div[data-testid="stVerticalBlock"] > div[data-testid="stLayoutWrapper"]:nth-child(2) > div[data-testid="stHorizontalBlock"] [data-testid="column"]:nth-child(2) {{ grid-area: nav; }}
     .stApp:has(#top-hook) .block-container > div[data-testid="stVerticalBlock"] > div[data-testid="stLayoutWrapper"]:nth-child(2) > div[data-testid="stHorizontalBlock"] [data-testid="column"]:nth-child(3) {{ grid-area: login; }}
-    .stApp:has(#top-hook) .edu-nav-pill-logo {{ width: min(84px, 100%); height: 38px; min-height: 38px; padding: .1rem .3rem; }}
-    .stApp:has(#top-hook) .edu-nav-pill-logo img {{ width: auto !important; max-width: 100% !important; height: auto !important; max-height: 28px; }}
+    .stApp:has(#top-hook) .edu-nav-pill-logo {{ width: min(108px, 100%); height: 40px; min-height: 40px; padding: .1rem .3rem; margin-inline: auto; }}
+    .stApp:has(#top-hook) .edu-nav-pill-logo img {{ width: auto !important; max-width: 100% !important; height: auto !important; max-height: 30px; }}
     .stApp:has(#top-hook) .block-container > div[data-testid="stVerticalBlock"] > div[data-testid="stLayoutWrapper"]:nth-child(2) > div[data-testid="stHorizontalBlock"] .stButton > button {{
-      width: 100% !important;
+      width: min(108px, 100%) !important;
       min-width: 0 !important;
-      min-height: 44px;
-      height: 44px;
+      min-height: 42px;
+      height: 42px;
       padding: .25rem .3rem !important;
       font-size: .76rem;
       background: {C_PEACH} !important;
@@ -1268,7 +1300,7 @@ st.markdown(f"""
     .stApp:has(#top-hook) .edu-nav-track {{ min-height: 48px; height: 48px; width: 100%; padding: .2rem; gap: .1rem; flex-direction: row; justify-content: space-around; }}
     .stApp:has(#top-hook) .edu-nav-item,
     .stApp:has(#top-hook) .edu-nav-active {{ min-height: 44px; flex: 1 1 0; display: flex; align-items: center; justify-content: center; padding: .25rem .1rem; font-size: clamp(.66rem, 2.8vw, .8rem); text-align: center; white-space: nowrap; }}
-    .stApp:has(#top-hook) .hero-gradient-box {{ min-height: 74svh; margin-left: -.65rem; margin-right: -.65rem; padding: 4vh .8rem; }}
+    .stApp:has(#top-hook) .hero-gradient-box {{ min-height: 74svh; margin: 0; padding: 4vh .8rem; }}
     .stApp:has(#top-hook) .hero-mono-q {{ width: 100%; max-width: 16ch; font-size: clamp(1.5rem, 7vw, 2.35rem); line-height: 1.28; overflow-wrap: anywhere; }}
     .stApp:has(#top-hook) .hero-arrow-btn {{ width: 56px; height: 56px; font-size: 1.6rem; }}
     .stApp:has(#top-hook) .scene-welcome {{ padding: 4.5rem 1rem 1rem !important; }}
@@ -1949,6 +1981,9 @@ def admin_drawer_panel():
           <div style="font-size:0.78rem;opacity:0.82;color:{C_NAVY};">{('Administrator' if role == 'admin' else 'Teacher')} Navigation</div>
         </div>
         """, unsafe_allow_html=True)
+        if st.button("×", key="role_drawer_close", help="Close navigation menu"):
+            st.session_state.menu_open = False
+            st.rerun()
 
         if role == "admin":
             with st.expander("01  Flags", expanded=False):
@@ -2221,16 +2256,16 @@ def page_admin_flags():
         filter_col, table_col = st.columns([1.25, 3.5])
 
         with filter_col:
-            st.markdown('<div class="edu-card"><h4 style="margin-top:0;">Filter Options</h4>', unsafe_allow_html=True)
-            f_high = st.checkbox("High / Urgent", value="High" in st.session_state.flag_filter_tier, key="flt_h")
-            f_mod  = st.checkbox("Moderate", value="Moderate" in st.session_state.flag_filter_tier, key="flt_m")
-            f_soft = st.checkbox("Soft / Watch", value="Soft" in st.session_state.flag_filter_tier, key="flt_s")
-            f_sf   = st.checkbox("Support Floor", value="Support Floor" in st.session_state.flag_filter_tier, key="flt_sf")
-            only_note = st.checkbox("Has teacher note", value=st.session_state.flag_filter_note, key="flt_note")
-            show_resolved = st.checkbox("Show resolved / recovered", value=False, key="flt_res")
-            if st.button("← Admin Home", key="flags_back_home", use_container_width=True):
-                go("admin_home")
-            st.markdown("</div>", unsafe_allow_html=True)
+            with st.container(key="flags_filter_card"):
+                st.markdown('<div class="edu-card flags-filter-heading"><h4 style="margin-top:0;">Filter Options</h4></div>', unsafe_allow_html=True)
+                f_high = st.checkbox("High / Urgent", value="High" in st.session_state.flag_filter_tier, key="flt_h")
+                f_mod  = st.checkbox("Moderate", value="Moderate" in st.session_state.flag_filter_tier, key="flt_m")
+                f_soft = st.checkbox("Soft / Watch", value="Soft" in st.session_state.flag_filter_tier, key="flt_s")
+                f_sf   = st.checkbox("Support Floor", value="Support Floor" in st.session_state.flag_filter_tier, key="flt_sf")
+                only_note = st.checkbox("Has teacher note", value=st.session_state.flag_filter_note, key="flt_note")
+                show_resolved = st.checkbox("Show resolved / recovered", value=False, key="flt_res")
+                if st.button("← Admin Home", key="flags_back_home", use_container_width=True):
+                    go("admin_home")
 
         selected_tiers = []
         if f_high: selected_tiers.append("High")
