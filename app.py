@@ -1304,17 +1304,17 @@ st.markdown(f"""
     .stApp:has(#top-hook) .hero-mono-q {{ width: 100%; max-width: 16ch; font-size: clamp(1.5rem, 7vw, 2.35rem); line-height: 1.28; overflow-wrap: anywhere; }}
     .stApp:has(#top-hook) .hero-arrow-btn {{ width: 56px; height: 56px; font-size: 1.6rem; }}
     .stApp:has(#top-hook) .scene-welcome {{ padding: 4.5rem 1rem 1rem !important; }}
-    .stApp:has(#top-hook) .scene-welcome > div {{ width: 100%; max-height: 100%; display: flex !important; flex-direction: column !important; flex-wrap: nowrap !important; justify-content: center !important; align-items: center !important; gap: .7rem !important; }}
-    .stApp:has(#top-hook) .scene-welcome > div > div {{ width: 100%; min-width: 0 !important; flex: 0 0 auto !important; }}
+    .stApp:has(#top-hook) .scene-welcome > div {{ width: 100%; max-height: 100%; display: flex !important; flex-direction: column !important; flex-wrap: nowrap !important; justify-content: center !important; align-items: center !important; gap: .7rem !important; text-align: center; transform: translateY(-7svh); }}
+    .stApp:has(#top-hook) .scene-welcome > div > div {{ width: 100%; min-width: 0 !important; flex: 0 0 auto !important; text-align: center; }}
     .stApp:has(#top-hook) .scene-welcome > div > div:first-child img {{ width: auto !important; max-width: min(56vw, 210px) !important; max-height: 15svh; height: auto !important; }}
     .stApp:has(#top-hook) .scene-welcome .welcome-spaced {{ font-size: clamp(1rem, 4.4vw, 1.45rem) !important; letter-spacing: .2em; margin-bottom: .25rem; }}
-    .stApp:has(#top-hook) .scene-welcome .mono-bullet {{ font-size: clamp(.82rem, 3.5vw, 1rem) !important; line-height: 1.35 !important; margin-bottom: .48rem !important; overflow-wrap: anywhere; }}
-    .stApp:has(#top-hook) .scene-welcome .welcome-demo-btn {{ display: inline-flex; min-height: 44px; align-items: center; justify-content: center; margin-top: .15rem; padding: .55rem 1rem; font-size: .95rem; }}
+    .stApp:has(#top-hook) .scene-welcome .mono-bullet {{ width: min(100%, 34ch); margin-left: auto; margin-right: auto; font-size: clamp(.82rem, 3.5vw, 1rem) !important; line-height: 1.35 !important; margin-bottom: .48rem !important; overflow-wrap: anywhere; text-align: center; }}
+    .stApp:has(#top-hook) .scene-welcome .welcome-demo-btn {{ display: inline-flex; min-height: 44px; align-items: center; justify-content: center; align-self: center; margin-top: .15rem; padding: .55rem 1rem; font-size: .95rem; }}
     .stApp:has(#top-hook) .scene-numbers {{ padding: 1rem .6rem !important; }}
-    .stApp:has(#top-hook) .scene-numbers .stats-heading {{ top: 8vh; padding: 0 .25rem; }}
+    .stApp:has(#top-hook) .scene-numbers .stats-heading {{ top: 15svh; left: 0; right: 0; padding: 0 .25rem; text-align: center; }}
     .stApp:has(#top-hook) .scene-numbers .stats-disclaimer {{ max-width: 92vw; margin: .35rem auto 0; font-size: clamp(.72rem, 3vw, .86rem); }}
-    .stApp:has(#top-hook) .scene-numbers .peach-arch {{ width: 96vw; height: 49svh; min-height: 0; }}
-    .stApp:has(#top-hook) .scene-numbers .number-metric {{ padding-top: 4vh; }}
+    .stApp:has(#top-hook) .scene-numbers .peach-arch {{ width: 96vw; height: 49svh; min-height: 0; bottom: 12svh; }}
+    .stApp:has(#top-hook) .scene-numbers .number-metric {{ box-sizing: border-box; padding-top: 0; }}
     .stApp:has(#top-hook) .scene-numbers .arch-big-num {{ font-size: clamp(5rem, 20vw, 8rem); line-height: .9; }}
     .stApp:has(#top-hook) .scene-numbers .arch-sub {{ font-size: clamp(.82rem, 3.4vw, 1rem); }}
     .stApp:has(#top-hook) .scene-story {{ padding: 4.5rem 1rem 1rem !important; }}
